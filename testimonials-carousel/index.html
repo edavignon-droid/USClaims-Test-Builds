@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>USClaims Testimonials Redesign — Mida.so Variant Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #ffffff;
+      color: #31394d;
+    }
+    .preview-note {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 16px 0;
+      font-size: 13px;
+      color: #8a93a6;
+    }
+    /* Mirrors the live heading treatment (Elementor h3, navy, centered) */
+    .demo-heading {
+      text-align: center;
+      color: #182b57;
+      font-size: 44px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 40px 16px 8px;
+    }
+    /* --- A stand-in for the ORIGINAL cramped jet-carousel block. --------------
+       The snippet finds this by the heading text, hides it, and injects the
+       redesigned carousel in its place — exactly as it will on the homepage. */
+    .elementor-widget-jet-carousel {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 16px 40px;
+    }
+    .legacy-row { display: flex; gap: 12px; overflow: hidden; }
+    .legacy-item { flex: 0 0 calc(100% / 6); }
+    .legacy-item .thumb {
+      position: relative; width: 100%; aspect-ratio: 16/9; background: #23324f; border-radius: 2px;
+    }
+    .legacy-item .thumb::after {
+      content: "▶"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,.85); font-size: 40px;
+    }
+    .legacy-item h4 { color: #182b57; font-size: 16px; margin: 8px 0 2px; }
+    .legacy-item h5, .legacy-item p { color: #6f6f6f; font-size: 13px; margin: 0; }
+
+    /* --- Reproduce the host theme's aggressive global button styling (Astra).
+       This is what was reshaping the carousel arrows into wide white boxes on
+       the live site. If the snippet is hardened correctly, its own buttons
+       must resist all of this. --------------------------------------------- */
+    button, .button, input[type="submit"], input[type="button"], input[type="reset"] {
+      color: #000;
+      border: 1px solid #3f94ea;
+      background-color: #3f94ea;
+      border-top-left-radius: 2px; border-top-right-radius: 2px;
+      border-bottom-right-radius: 2px; border-bottom-left-radius: 2px;
+      padding: 10px 40px 10px 40px;
+      font-family: inherit; font-weight: inherit; font-size: 15px; line-height: 1.5;
+      min-height: 40px;
+    }
+  </style>
+</head>
+<body>
+  <p class="preview-note">
+    Preview harness — the grey block below simulates the current homepage
+    testimonials carousel. On load, <code>mida-snippet.js</code> locates it by
+    its heading, hides it, and renders the redesigned Variant B in its place.
+  </p>
+
+  <!-- Original block (what the snippet replaces). Structure mirrors the live
+       page: an .elementor-section wrapping a heading widget + the carousel
+       widget, so the snippet takes its real "replace + hide" path. -->
+  <section class="elementor-section elementor-top-section">
+   <div class="elementor-widget elementor-widget-heading">
+     <h3 class="demo-heading elementor-heading-title">What Our Customers Are Saying...</h3>
+   </div>
+   <div class="elementor-widget elementor-widget-jet-carousel" data-element_type="widget">
+    <div class="jet-carousel-wrap">
+      <div class="jet-carousel">
+        <div class="legacy-row">
+          <div class="legacy-item"><div class="thumb"></div><h4>Wayne Lynch</h4><h5>USClaims Claimant</h5><p>Wrongful Death Case</p></div>
+          <div class="legacy-item"><div class="thumb"></div><h4>Amber Belcher</h4><h5>USClaims Claimant</h5><p>Motor Vehicle Accident Case</p></div>
+          <div class="legacy-item"><div class="thumb"></div><h4>Gary McNair</h4><h5>USClaims Claimant</h5><p>Motor Vehicle Accident Case</p></div>
+          <div class="legacy-item"><div class="thumb"></div><h4>Tosha Everett</h4><h5>USClaims Claimant</h5><p>Wrongful Death Case</p></div>
+          <div class="legacy-item"><div class="thumb"></div><h4>Floren Shkolnik</h4><h5>USClaims Claimant</h5><p>Premises Case</p></div>
+          <div class="legacy-item"><div class="thumb"></div><h4>Neomy-Miny Kwipu</h4><h5>USClaims Claimant</h5><p>Motor Vehicle Accident Case</p></div>
+        </div>
+      </div>
+    </div>
+   </div>
+  </section>
+
+  <script src="mida-snippet.js"></script>
+</body>
+</html>
