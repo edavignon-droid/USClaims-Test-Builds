@@ -85,7 +85,7 @@
     // Carousel frame: arrows live in the side gutters, never over the cards
     '.' + NS + '__frame{position:relative;padding:6px 60px;}',
     '@media (max-width:900px){.' + NS + '__frame{padding:6px 44px;}}',
-    '@media (max-width:600px){.' + NS + '__frame{padding:4px 4px;}}',
+    '@media (max-width:600px){.' + NS + '__frame{padding:2px 0;}}',
 
     // Track
     '.' + NS + '__track{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:10px 4px 24px;margin:0 -4px;-webkit-overflow-scrolling:touch;scrollbar-width:none;}',
@@ -94,7 +94,7 @@
     // Card
     '.' + NS + '__card{flex:0 0 calc((100% - 48px) / 3);scroll-snap-align:start;background:#fff;border:1px solid var(--' + NS + '-line);border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(24,43,87,.06);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;display:flex;flex-direction:column;}',
     '@media (max-width:900px){.' + NS + '__card{flex-basis:calc((100% - 24px) / 2);}}',
-    '@media (max-width:600px){.' + NS + '__card{flex-basis:86%;}}',
+    '@media (max-width:600px){.' + NS + '__card{flex-basis:84%;}.' + NS + '__track{gap:16px;}}',
     '.' + NS + '__card:hover,.' + NS + '__card:focus-within{transform:translateY(-4px);box-shadow:0 14px 30px rgba(24,43,87,.14);border-color:#d6def0;}',
 
     // Thumb (16:9) + play button
@@ -124,7 +124,9 @@
     '.' + NS + ' .' + NS + '__nav--prev{left:6px;}',
     '.' + NS + ' .' + NS + '__nav--next{right:6px;}',
     '.' + NS + ' .' + NS + '__nav[disabled]{opacity:.35;cursor:default;pointer-events:none;}',
-    '@media (max-width:600px){.' + NS + '__nav{display:none;}}',
+    // Hidden on mobile (swipe + dots). Scoped + !important so it beats the
+    // base rule\'s display:flex!important above.
+    '@media (max-width:600px){.' + NS + ' .' + NS + '__nav{display:none!important;}}',
 
     // Dots
     '.' + NS + '__dots{display:flex;justify-content:center;align-items:center;gap:9px;margin-top:6px;}',
