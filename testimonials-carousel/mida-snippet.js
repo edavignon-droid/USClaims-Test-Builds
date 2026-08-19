@@ -109,13 +109,14 @@
     '.' + NS + '__thumb{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;margin:0;cursor:pointer;background:#0c1732;overflow:hidden;}',
     '.' + NS + '__thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease;}',
     '.' + NS + '__card:hover .' + NS + '__thumb img{transform:scale(1.05);}',
-    '.' + NS + '__thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,23,50,0) 45%,rgba(12,23,50,.55) 100%);pointer-events:none;}',
-    '.' + NS + '__play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;width:64px;height:64px;border-radius:50%;background:var(--' + NS + '-orange);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(12,23,50,.35);transition:transform .2s ease,background .2s ease;}',
-    '.' + NS + '__play svg{width:24px;height:24px;margin-left:3px;fill:#fff;}',
-    '.' + NS + '__thumb:hover .' + NS + '__play,.' + NS + '__thumb:focus-visible .' + NS + '__play{transform:translate(-50%,-50%) scale(1.08);background:#ff8c1a;}',
+    '.' + NS + '__thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,23,50,0) 40%,rgba(12,23,50,.7) 100%);pointer-events:none;}',
     '.' + NS + '__thumb:focus-visible{outline:3px solid var(--' + NS + '-blue);outline-offset:-3px;}',
-    '.' + NS + '__dur{position:absolute;left:12px;bottom:12px;z-index:2;display:inline-flex;align-items:center;gap:6px;color:#fff;font-size:12px;font-weight:600;letter-spacing:.02em;text-shadow:0 1px 2px rgba(0,0,0,.4);}',
-    '.' + NS + '__dur svg{width:14px;height:14px;fill:#fff;opacity:.95;}',
+    // Bottom-left CTA: compact play circle + label, off the subject\'s face.
+    '.' + NS + '__cta{position:absolute;left:14px;bottom:14px;z-index:2;display:inline-flex;align-items:center;gap:11px;}',
+    '.' + NS + '__cta-btn{flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:var(--' + NS + '-orange);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(12,23,50,.4);transition:transform .2s ease,background .2s ease;}',
+    '.' + NS + '__cta-btn svg{width:18px;height:18px;margin-left:2px;fill:#fff;}',
+    '.' + NS + '__cta-txt{color:#fff;font-size:14px;font-weight:700;letter-spacing:.01em;text-shadow:0 1px 3px rgba(0,0,0,.55);}',
+    '.' + NS + '__thumb:hover .' + NS + '__cta-btn,.' + NS + '__thumb:focus-visible .' + NS + '__cta-btn{transform:scale(1.08);background:#ff8c1a;}',
 
     // Card body
     '.' + NS + '__body{padding:18px 20px 22px;text-align:left;}',
@@ -238,14 +239,14 @@
         img.setAttribute('data-fb', '1');
         img.src = t.fallback;
       });
-      var play = h('span', NS + '__play', { 'aria-hidden': 'true' });
-      play.innerHTML = svgPlay();
-      var dur = h('span', NS + '__dur', { 'aria-hidden': 'true' });
-      dur.innerHTML = svgPlay() + '<span>Watch story</span>';
+      // Bottom-left play affordance — kept clear of the subject's face
+      // (center of frame) so the person reads as social proof.
+      var cta = h('span', NS + '__cta', { 'aria-hidden': 'true' });
+      cta.innerHTML = '<span class="' + NS + '__cta-btn">' + svgPlay() +
+        '</span><span class="' + NS + '__cta-txt">Watch story</span>';
 
       thumb.appendChild(img);
-      thumb.appendChild(dur);
-      thumb.appendChild(play);
+      thumb.appendChild(cta);
       thumb.addEventListener('click', function () { openLightbox(t.id, thumb); });
 
       var body = h('div', NS + '__body');
