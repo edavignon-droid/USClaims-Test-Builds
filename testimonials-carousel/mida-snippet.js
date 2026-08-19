@@ -82,6 +82,14 @@
     '.' + NS + '{font-family:"Open Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;box-sizing:border-box;width:100%;max-width:1240px;margin:0 auto;padding:8px 12px 12px;}',
     '.' + NS + ' *,.' + NS + ' *::before,.' + NS + ' *::after{box-sizing:border-box;}',
 
+    // Top clearance on the host section. The homepage funding-form card above
+    // this block overflows its own section and spills onto the heading; this
+    // drops the whole testimonials section clear of it. (Pre-existing on the
+    // live site — the carousel sits below the heading and does not cause it.)
+    '.' + NS + '-host{margin-top:60px!important;}',
+    '@media (max-width:900px){.' + NS + '-host{margin-top:44px!important;}}',
+    '@media (max-width:600px){.' + NS + '-host{margin-top:28px!important;}}',
+
     // Carousel frame: arrows live in the side gutters, never over the cards
     '.' + NS + '__frame{position:relative;padding:6px 60px;}',
     '@media (max-width:900px){.' + NS + '__frame{padding:6px 44px;}}',
@@ -354,6 +362,13 @@
     } else {
       return;
     }
+
+    // Drop the whole testimonials section clear of the overflowing funding
+    // card above it. Prefer the top-level Elementor section.
+    var host = (target.heading && target.heading.closest('.elementor-top-section')) ||
+               target.section;
+    if (host) host.classList.add(NS + '-host');
+
     buildLightbox();
   }
 
