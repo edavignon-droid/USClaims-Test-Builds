@@ -82,13 +82,9 @@
     '.' + NS + '{font-family:"Open Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;box-sizing:border-box;width:100%;max-width:1240px;margin:0 auto;padding:8px 12px 12px;}',
     '.' + NS + ' *,.' + NS + ' *::before,.' + NS + ' *::after{box-sizing:border-box;}',
 
-    // Top clearance on the host section. The homepage funding-form card above
-    // this block overflows its own section and spills onto the heading; this
-    // drops the whole testimonials section clear of it. (Pre-existing on the
-    // live site — the carousel sits below the heading and does not cause it.)
-    '.' + NS + '-host{margin-top:60px!important;}',
-    '@media (max-width:900px){.' + NS + '-host{margin-top:44px!important;}}',
-    '@media (max-width:600px){.' + NS + '-host{margin-top:28px!important;}}',
+    // (Top clearance from the overflowing funding-form card above is applied
+    // dynamically in JS — see clearOverlap() — so it adapts to hero copy
+    // changes instead of relying on a fixed margin.)
 
     // Carousel frame: arrows live in the side gutters, never over the cards
     '.' + NS + '__frame{position:relative;padding:6px 60px;}',
@@ -368,9 +364,60 @@
     // card above it. Prefer the top-level Elementor section.
     var host = (target.heading && target.heading.closest('.elementor-top-section')) ||
                target.section;
-    if (host) host.classList.add(NS + '-host');
+    if (host) {
+      host.classList.add(NS + '-host');
+      clearOverlap(host, target.heading);
+    }
 
     buildLightbox();
+  }
+
+  /* --- Dynamic top clearance ----------------------------------------------
+   * The funding-form card in the section ABOVE this one overflows its own
+   * section box and spills onto the heading. How far it overflows depends on
+   * the hero copy, which changes over time — so measure the real visual bottom
+   * of the section above and add only as much top margin as needed to leave a
+   * clean gap above the heading. Re-runs after fonts/images settle and on
+   * resize. */
+  function clearOverlap(host, heading) {
+    var prev = host.previousElementSibling;
+    if (!prev) return;
+    var ref = heading || host;
+    var GAP = 30;      // desired clear gap above the heading
+    var MAX = 300;     // safety clamp
+
+    function visualBottom(el) {
+      var max = el.getBoundingClientRect().bottom;
+      var nodes = el.querySelectorAll('*');
+      for (var i = 0; i < nodes.length; i++) {
+        var n = nodes[i], cs = getComputedStyle(n);
+        if (cs.position === 'fixed' || cs.display === 'none' || cs.visibility === 'hidden') continue;
+        var b = n.getBoundingClientRect().bottom;
+        if (b > max) max = b;
+      }
+      return max;
+    }
+
+    function apply() {
+      // Corrective: measure the ACTUAL gap above the heading with the current
+      // margin, then adjust by the difference. Self-compensates for margin
+      // collapse and converges in one pass. Only ever adds space (never pulls
+      // the block up past its natural position).
+      var cur = parseFloat(host.style.marginTop) || 0;
+      var gapNow = ref.getBoundingClientRect().top - visualBottom(prev);
+      var next = Math.round(cur + (GAP - gapNow));
+      next = Math.max(0, Math.min(next, MAX));
+      host.style.setProperty('margin-top', next + 'px', 'important');
+    }
+
+    apply();
+    setTimeout(apply, 400);   // after lazy images/fonts settle
+    setTimeout(apply, 1200);
+    var rz;
+    window.addEventListener('resize', function () {
+      clearTimeout(rz);
+      rz = setTimeout(apply, 150);
+    });
   }
 
   /* --- Boot: wait for the lazy-loaded block, then inject once -------------- */
