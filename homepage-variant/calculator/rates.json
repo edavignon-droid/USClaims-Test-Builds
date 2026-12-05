@@ -1,0 +1,36 @@
+{
+  "_notes": [
+    "Single source of truth for calculator math. Extracted from the live calculator bundle (nitro-min-20b9206c...app.js) on 2026-11-10.",
+    "USClaims cost = tier percentage of the amount advanced. Tier index = min(ceil(months / tierMonths) - 1, tiers.length - 1). The last tier (100) is the 2X cap.",
+    "Competitor cost = ((1 + monthlyRatePercent/100)^months - 1) * 100, rounded to 2 decimals. Verified equal to all 48 rows of the live table.",
+    "Default attorney fee is 40. The live script's internal default is 33 but the placeholder (what users see) is 40, and the placeholder wins at runtime.",
+    "TODO(compliance): competitor assumption, 2X cap applicability and state exclusions need sign-off before production copy ships."
+  ],
+  "version": "2026-12-04-draft",
+  "limits": {
+    "worth": { "min": 1000, "max": 1000000 },
+    "settlement": { "min": 1000, "maxPercentOfWorth": 100 },
+    "months": { "min": 1, "max": 48 },
+    "attorneyPercent": { "min": 1, "max": 45 },
+    "need": { "min": 300, "maxPercentOfWorth": 30 }
+  },
+  "defaults": {
+    "worth": 100000,
+    "settlement": 50000,
+    "months": 12,
+    "attorneyPercent": 40,
+    "need": 10000
+  },
+  "usclaims": {
+    "tierMonths": 6,
+    "tiers": [18, 36, 54, 72, 90, 100]
+  },
+  "competitor": {
+    "monthlyRatePercent": 3.5,
+    "label": "a competitor modeled at 3.5% per month, compounding"
+  },
+  "headline": {
+    "tieThresholdDollars": 50
+  },
+  "stateExclusions": ["MT", "AR", "KY", "DC", "WV", "MD"]
+}

@@ -1,0 +1,76 @@
+name: Deploy builds to GitHub Pages
+
+# Publishes every build folder in this repo for review, with an index page at the root:
+#   <pages-url>/                        index
+#   <pages-url>/homepage-variant/       homepage variant (tests run first)
+#   <pages-url>/testimonials-carousel/  Mida testimonials variant preview
+#   <pages-url>/homepage-embed/         testimonials drop-in preview
+# One-time setup: Settings -> Pages -> Build and deployment -> Source: "GitHub Actions".
+on:
+  push:
+    branches: ["main", "claude/homepage-variant"]
+    paths:
+      - "homepage-variant/**"
+      - "testimonials-carousel/**"
+      - "homepage-embed/**"
+      - ".github/workflows/deploy-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Test homepage-variant (math + static checks; build outputs must be up to date)
+        working-directory: homepage-variant
+        run: node --test calculator/*.test.mjs tests/static.test.mjs
+
+      - name: Assemble site
+        run: |
+          mkdir -p _site
+          cp -r homepage-variant testimonials-carousel homepage-embed _site/
+          rm -rf _site/homepage-variant/{tests,tools,node_modules}
+          cat > _site/index.html <<'HTML'
+          <!DOCTYPE html>
+          <html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+          <meta name="viewport" content="width=device-width, initial-scale=1"><title>USClaims test builds</title>
+          <style>body{font:16px/1.6 system-ui,sans-serif;max-width:640px;margin:64px auto;padding:0 20px}a{display:block;margin:8px 0}</style>
+          </head><body><h1>USClaims test builds</h1>
+          <a href="homepage-variant/">Homepage variant (bundle test sections shown)</a>
+          <a href="homepage-variant/?usc_bundle=control">Homepage variant, control (bundle test sections hidden)</a>
+          <a href="testimonials-carousel/">Testimonials carousel, Mida variant preview</a>
+          <a href="homepage-embed/usc-testimonials-embed.html">Testimonials drop-in preview</a>
+          </body></html>
+          HTML
+          touch _site/.nojekyll
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./_site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
