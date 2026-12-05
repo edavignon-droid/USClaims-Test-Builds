@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<!-- ===========================================================================
+     USClaims — "What Our Customers Are Saying" video testimonials section
+     DROP-IN PACKAGE (standalone, no dependencies, no build step)
+
+     This is the portable version of the testimonials carousel, meant to be
+     pasted into a page you control (e.g. a homepage build). Unlike the Mida.so
+     A/B-test snippet, it does NOT hunt for or replace anything on the page —
+     it simply renders itself wherever you place the placeholder <div>.
+
+     HOW TO ADD IT TO YOUR PAGE — copy these 3 pieces:
+       1. The <style id="usc-tv2-styles"> block  → into your <head> (or anywhere once).
+       2. The <div data-usc-testimonials></div>   → where you want the section to appear.
+       3. The <script id="usc-tv2-script"> block   → once, ideally before </body>.
+
+     Options on the placeholder div:
+       <div data-usc-testimonials></div>                      default heading
+       <div data-usc-testimonials data-heading="false"></div> no heading (use your own)
+       <div data-usc-testimonials data-heading="Hear from our clients"></div> custom heading
+
+     Edit which videos show (and their order) in the TESTIMONIALS array in the script.
+     Thumbnails/videos load from YouTube at runtime; everything else is self-contained.
+
+     Open this file in a browser to preview it as-is.
+=========================================================================== -->
+<html lang="en-US">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>USClaims Testimonials — Drop-in Section</title>
+
+<!-- ============================ 1) STYLES ============================ -->
+<style id="usc-tv2-styles">
+:root{
+  --usc-tv2-navy:#182b57;
+  --usc-tv2-orange:#f77b00;
+  --usc-tv2-blue:#3f94ea;
+  --usc-tv2-muted:#6f7787;
+  --usc-tv2-line:#e7ebf2;
+}
+
+/* Section shell */
+.usc-tv2{font-family:"Open Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;box-sizing:border-box;width:100%;max-width:1240px;margin:0 auto;padding:16px 12px 24px;}
+.usc-tv2 *,.usc-tv2 *::before,.usc-tv2 *::after{box-sizing:border-box;}
+
+/* Heading (delete or override to match your page; see data-heading option) */
+.usc-tv2__head{margin:0 0 20px;text-align:center;color:var(--usc-tv2-navy);font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:34px;line-height:1.2;}
+@media (max-width:600px){.usc-tv2__head{font-size:26px;margin-bottom:14px;}}
+
+/* Carousel frame: arrows live in the side gutters, never over the cards */
+.usc-tv2__frame{position:relative;padding:6px 60px;}
+@media (max-width:900px){.usc-tv2__frame{padding:6px 44px;}}
+@media (max-width:600px){.usc-tv2__frame{padding:2px 0;}}
+
+/* Track */
+.usc-tv2__track{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:10px 4px 24px;margin:0 -4px;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.usc-tv2__track::-webkit-scrollbar{display:none;}
+
+/* Card */
+.usc-tv2__card{flex:0 0 calc((100% - 48px) / 3);scroll-snap-align:start;background:#fff;border:1px solid var(--usc-tv2-line);border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(24,43,87,.06);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;display:flex;flex-direction:column;}
+@media (max-width:900px){.usc-tv2__card{flex-basis:calc((100% - 24px) / 2);}}
+@media (max-width:600px){.usc-tv2__card{flex-basis:84%;}.usc-tv2__track{gap:16px;}}
+.usc-tv2__card:hover,.usc-tv2__card:focus-within{transform:translateY(-4px);box-shadow:0 14px 30px rgba(24,43,87,.14);border-color:#d6def0;}
+
+/* Thumbnail (16:9) + bottom-left play CTA (kept off the subject's face) */
+.usc-tv2__thumb{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;margin:0;cursor:pointer;background:#0c1732;overflow:hidden;}
+.usc-tv2__thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease;}
+.usc-tv2__card:hover .usc-tv2__thumb img{transform:scale(1.05);}
+.usc-tv2__thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,23,50,0) 40%,rgba(12,23,50,.7) 100%);pointer-events:none;}
+.usc-tv2__thumb:focus-visible{outline:3px solid var(--usc-tv2-blue);outline-offset:-3px;}
+.usc-tv2__cta{position:absolute;left:14px;bottom:14px;z-index:2;display:inline-flex;align-items:center;gap:11px;}
+.usc-tv2__cta-btn{flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:var(--usc-tv2-orange);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(12,23,50,.4);transition:transform .2s ease,background .2s ease;}
+.usc-tv2__cta-btn svg{width:18px;height:18px;margin-left:2px;fill:#fff;}
+.usc-tv2__cta-txt{color:#fff;font-size:14px;font-weight:700;letter-spacing:.01em;text-shadow:0 1px 3px rgba(0,0,0,.55);}
+.usc-tv2__thumb:hover .usc-tv2__cta-btn,.usc-tv2__thumb:focus-visible .usc-tv2__cta-btn{transform:scale(1.08);background:#ff8c1a;}
+
+/* Card body */
+.usc-tv2__body{padding:18px 20px 22px;text-align:left;}
+.usc-tv2__name{margin:0 0 4px;font-size:20px;line-height:1.25;font-weight:700;color:var(--usc-tv2-navy);}
+.usc-tv2__role{margin:0 0 12px;font-size:14px;font-weight:600;color:var(--usc-tv2-muted);}
+.usc-tv2__pill{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:#eef4fd;color:#1f5fa8;font-size:12.5px;font-weight:700;letter-spacing:.01em;}
+.usc-tv2__pill svg{width:14px;height:14px;fill:currentColor;}
+
+/* Arrows (side gutters). Scoped + !important on box geometry so a host theme's
+   global button{padding;border-radius;...} rules can't reshape them. */
+.usc-tv2 .usc-tv2__nav{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:46px!important;height:46px!important;min-width:0!important;min-height:0!important;max-width:none!important;padding:0!important;margin:0!important;border:1px solid var(--usc-tv2-line)!important;border-radius:50%!important;background:#fff!important;color:var(--usc-tv2-navy)!important;display:flex!important;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 16px rgba(24,43,87,.14);line-height:1!important;font-size:0!important;-webkit-appearance:none;appearance:none;transition:background .2s ease,color .2s ease,opacity .2s ease,transform .2s ease;}
+.usc-tv2 .usc-tv2__nav:hover{background:var(--usc-tv2-navy)!important;color:#fff!important;}
+.usc-tv2 .usc-tv2__nav svg{width:18px!important;height:18px!important;fill:currentColor;display:block;}
+.usc-tv2 .usc-tv2__nav--prev{left:6px;}
+.usc-tv2 .usc-tv2__nav--next{right:6px;}
+.usc-tv2 .usc-tv2__nav[disabled]{opacity:.35;cursor:default;pointer-events:none;}
+@media (max-width:600px){.usc-tv2 .usc-tv2__nav{display:none!important;}} /* mobile: swipe + dots */
+
+/* Dots */
+.usc-tv2__dots{display:flex;justify-content:center;align-items:center;gap:9px;margin-top:6px;}
+.usc-tv2 .usc-tv2__dot{width:9px!important;height:9px!important;min-width:0!important;min-height:0!important;max-width:none!important;padding:0!important;margin:0!important;border:0!important;border-radius:50%!important;background:#cdd6e6!important;cursor:pointer;-webkit-appearance:none;appearance:none;line-height:1!important;font-size:0!important;flex:0 0 auto;transition:background .2s ease,transform .2s ease;}
+.usc-tv2 .usc-tv2__dot[aria-current="true"]{background:var(--usc-tv2-orange)!important;transform:scale(1.25);}
+
+/* Lightbox */
+.usc-tv2__lb{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,15,33,.82);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s ease;}
+.usc-tv2__lb.is-open{opacity:1;visibility:visible;}
+.usc-tv2__lb-stage{position:relative;width:100%;max-width:960px;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5);transform:scale(.96);transition:transform .2s ease;}
+.usc-tv2__lb.is-open .usc-tv2__lb-stage{transform:scale(1);}
+.usc-tv2__lb-stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+.usc-tv2__lb .usc-tv2__lb-close{position:absolute;top:20px;right:20px;z-index:10;width:46px!important;height:46px!important;min-width:0!important;min-height:0!important;max-width:none!important;padding:0!important;margin:0!important;border:0!important;border-radius:50%!important;background:#fff!important;color:var(--usc-tv2-navy)!important;cursor:pointer;display:flex!important;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.35);line-height:1!important;font-size:0!important;-webkit-appearance:none;appearance:none;transition:background .2s ease,color .2s ease,transform .2s ease;}
+.usc-tv2__lb .usc-tv2__lb-close:hover{background:var(--usc-tv2-navy)!important;color:#fff!important;transform:scale(1.06);}
+.usc-tv2__lb .usc-tv2__lb-close svg{width:20px!important;height:20px!important;fill:currentColor;display:block;}
+@media (max-width:600px){.usc-tv2__lb .usc-tv2__lb-close{top:12px;right:12px;}}
+</style>
+</head>
+<body>
+
+<!-- ======================= 2) PLACEHOLDER ======================= -->
+<!-- Put this where you want the section. Repeat it if you want it twice. -->
+<div data-usc-testimonials></div>
+
+<!-- ============================ 3) SCRIPT ============================ -->
+<script id="usc-tv2-script">
+(function () {
+  'use strict';
+  if (window.__uscTestimonialsEmbed) return;   // render once per page
+  window.__uscTestimonialsEmbed = true;
+
+  var NS = 'usc-tv2';
+  var DEFAULT_HEADING = 'What Our Customers Are Saying…';
+
+  /* --- Which videos to show (edit / reorder here) ------------------------- */
+  var TESTIMONIALS = [
+    { id: 'yxVID5fxrzE', name: 'Wayne Lynch',       role: 'USClaims Claimant', caseType: 'Wrongful Death Case',
+      fallback: 'https://usclaims.com/wp-content/uploads/2024/11/usclaims_testimonial_thumbnail-wayne_lynch-scaled-1.jpg' },
+    { id: 'W7ahBbbrVVM', name: 'Amber Belcher',     role: 'USClaims Claimant', caseType: 'Motor Vehicle Accident Case',
+      fallback: 'https://usclaims.com/wp-content/uploads/2023/08/thumb-3.jpg' },
+    { id: '1eWH_dDfAz0', name: 'Gary McNair',       role: 'USClaims Claimant', caseType: 'Motor Vehicle Accident Case',
+      fallback: 'https://usclaims.com/wp-content/uploads/2023/08/VideoThumbnail-GaryMcNair@2x.png' },
+    { id: 'dBY940vc8gQ', name: 'Tosha Everett',     role: 'USClaims Claimant', caseType: 'Wrongful Death Case',
+      fallback: 'https://usclaims.com/wp-content/uploads/2023/08/VideoThumbnail-ToshaEverett@2x.png' },
+    { id: '-yACiGwNMCs', name: 'Floren Shkolnik',   role: 'USClaims Claimant', caseType: 'Premises Case',
+      fallback: 'https://usclaims.com/wp-content/uploads/2024/01/Screenshot-2024-01-08-at-10.22.09-AM.png' },
+    { id: 'TkM6ytF9SXo', name: 'Neomy-Miny Kwipu',  role: 'USClaims Claimant', caseType: 'Motor Vehicle Accident Case',
+      fallback: 'https://usclaims.com/wp-content/uploads/2024/01/Screenshot-2024-01-08-at-10.17.17-AM.png' }
+  ];
+
+  /* --- Tiny DOM helpers -------------------------------------------------- */
+  function h(tag, cls, attrs) {
+    var el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (attrs) for (var k in attrs) el.setAttribute(k, attrs[k]);
+    return el;
+  }
+  function svgPlay() { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>'; }
+  function svgArrow(d) {
+    return d === 'prev'
+      ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg>'
+      : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 16.6 10 18l6-6-6-6-1.4 1.4L13.2 12z"/></svg>';
+  }
+  function svgClose() { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7 4.3 4.3l6.3 6.3 6.3-6.3z"/></svg>'; }
+  function svgTag() { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 11.6 12.4 2.6A2 2 0 0 0 11 2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 .6 1.4l9 9a2 2 0 0 0 2.8 0l7-7a2 2 0 0 0 0-2.8ZM6.5 8A1.5 1.5 0 1 1 8 6.5 1.5 1.5 0 0 1 6.5 8Z"/></svg>'; }
+
+  /* --- Shared lightbox (one per page) ------------------------------------ */
+  var lb, lbStage, lastFocus;
+  function buildLightbox() {
+    if (lb) return;
+    lb = h('div', NS + '__lb', { 'aria-hidden': 'true' });
+    lbStage = h('div', NS + '__lb-stage');
+    var close = h('button', NS + '__lb-close', { type: 'button', 'aria-label': 'Close video' });
+    close.innerHTML = svgClose();
+    close.addEventListener('click', closeLightbox);
+    lb.appendChild(lbStage);
+    lb.appendChild(close); // on the overlay, not the stage (stage clips)
+    lb.addEventListener('click', function (e) { if (e.target === lb) closeLightbox(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lb.classList.contains('is-open')) closeLightbox(); });
+    document.body.appendChild(lb);
+  }
+  function openLightbox(videoId, trigger) {
+    lastFocus = trigger || document.activeElement;
+    var frame = h('iframe', null, {
+      src: 'https://www.youtube.com/embed/' + videoId + '?autoplay=1&rel=0&modestbranding=1',
+      title: 'Customer testimonial video',
+      allow: 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share',
+      allowfullscreen: 'true'
+    });
+    var old = lbStage.querySelector('iframe');
+    if (old) old.remove();
+    lbStage.appendChild(frame);
+    lb.classList.add('is-open');
+    lb.setAttribute('aria-hidden', 'false');
+    document.documentElement.style.overflow = 'hidden';
+    var closeBtn = lb.querySelector('.' + NS + '__lb-close');
+    if (closeBtn) closeBtn.focus();
+  }
+  function closeLightbox() {
+    lb.classList.remove('is-open');
+    lb.setAttribute('aria-hidden', 'true');
+    document.documentElement.style.overflow = '';
+    var frame = lbStage.querySelector('iframe');
+    if (frame) frame.remove(); // stops playback
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  /* --- Build one section ------------------------------------------------- */
+  function buildSection(headingText) {
+    var section = h('div', NS, { role: 'region', 'aria-label': 'Customer video testimonials' });
+
+    if (headingText) {
+      var head = h('h2', NS + '__head');
+      head.textContent = headingText;
+      section.appendChild(head);
+    }
+
+    var frame = h('div', NS + '__frame');
+    var track = h('div', NS + '__track', { role: 'list' });
+
+    TESTIMONIALS.forEach(function (t) {
+      var card = h('div', NS + '__card', { role: 'listitem' });
+      var thumb = h('button', NS + '__thumb', { type: 'button', 'aria-label': 'Play video testimonial from ' + t.name });
+      var img = h('img', null, {
+        src: 'https://i.ytimg.com/vi/' + t.id + '/maxresdefault.jpg',
+        alt: t.name + ' — ' + t.caseType, loading: 'lazy', decoding: 'async'
+      });
+      img.addEventListener('error', function () {
+        if (img.getAttribute('data-fb')) return;
+        img.setAttribute('data-fb', '1');
+        img.src = t.fallback;
+      });
+      var cta = h('span', NS + '__cta', { 'aria-hidden': 'true' });
+      cta.innerHTML = '<span class="' + NS + '__cta-btn">' + svgPlay() + '</span><span class="' + NS + '__cta-txt">Watch story</span>';
+      thumb.appendChild(img);
+      thumb.appendChild(cta);
+      thumb.addEventListener('click', function () { openLightbox(t.id, thumb); });
+
+      var body = h('div', NS + '__body');
+      var name = h('p', NS + '__name'); name.textContent = t.name;
+      var role = h('p', NS + '__role'); role.textContent = t.role;
+      var pill = h('span', NS + '__pill');
+      pill.innerHTML = svgTag() + '<span>' + t.caseType + '</span>';
+      body.appendChild(name); body.appendChild(role); body.appendChild(pill);
+
+      card.appendChild(thumb); card.appendChild(body);
+      track.appendChild(card);
+    });
+
+    var prev = h('button', NS + '__nav ' + NS + '__nav--prev', { type: 'button', 'aria-label': 'Previous testimonials' });
+    prev.innerHTML = svgArrow('prev');
+    var next = h('button', NS + '__nav ' + NS + '__nav--next', { type: 'button', 'aria-label': 'Next testimonials' });
+    next.innerHTML = svgArrow('next');
+
+    frame.appendChild(prev); frame.appendChild(track); frame.appendChild(next);
+    section.appendChild(frame);
+
+    var dots = h('div', NS + '__dots', { role: 'tablist', 'aria-label': 'Testimonial slides' });
+    section.appendChild(dots);
+
+    wireControls(track, prev, next, dots);
+    return section;
+  }
+
+  /* --- Carousel controls (scroll-snap based) ----------------------------- */
+  function wireControls(track, prev, next, dots) {
+    var cards = track.children;
+    function step() {
+      if (!cards.length) return track.clientWidth;
+      var gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 24;
+      return cards[0].getBoundingClientRect().width + gap;
+    }
+    function nearestIndex() {
+      var best = 0, min = Infinity;
+      for (var i = 0; i < cards.length; i++) {
+        var d = Math.abs(cards[i].offsetLeft - track.scrollLeft);
+        if (d < min) { min = d; best = i; }
+      }
+      return best;
+    }
+    function update() {
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft >= (track.scrollWidth - track.clientWidth - 2);
+      var active = nearestIndex();
+      for (var i = 0; i < dots.children.length; i++) {
+        dots.children[i].setAttribute('aria-current', i === active ? 'true' : 'false');
+      }
+    }
+    for (var i = 0; i < cards.length; i++) {
+      (function (idx) {
+        var dot = h('button', NS + '__dot', { type: 'button', role: 'tab', 'aria-label': 'Go to testimonial ' + (idx + 1) });
+        dot.addEventListener('click', function () { track.scrollTo({ left: cards[idx].offsetLeft, behavior: 'smooth' }); });
+        dots.appendChild(dot);
+      })(i);
+    }
+    prev.addEventListener('click', function () { track.scrollBy({ left: -step(), behavior: 'smooth' }); });
+    next.addEventListener('click', function () { track.scrollBy({ left: step(), behavior: 'smooth' }); });
+    var raf;
+    track.addEventListener('scroll', function () {
+      if (raf) cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(update);
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+
+  /* --- Render into each placeholder -------------------------------------- */
+  function render() {
+    var mounts = document.querySelectorAll('[data-usc-testimonials]');
+    if (!mounts.length) return;
+    buildLightbox();
+    for (var i = 0; i < mounts.length; i++) {
+      var m = mounts[i];
+      if (m.getAttribute('data-usc-rendered')) continue;
+      m.setAttribute('data-usc-rendered', '1');
+      var hAttr = m.getAttribute('data-heading');
+      var headingText = (hAttr === 'false' || hAttr === 'none') ? ''
+                       : (hAttr && hAttr.trim() ? hAttr : DEFAULT_HEADING);
+      m.appendChild(buildSection(headingText));
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', render);
+  } else {
+    render();
+  }
+})();
+</script>
+</body>
+</html>
