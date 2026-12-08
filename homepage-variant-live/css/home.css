@@ -346,7 +346,12 @@ html[data-usc-bundle="control"] [data-usc-test-section]{display:none!important}
 h1,h2,h3,h4,.usc-h2,.usc-hero h1,.usc-card h3,.usc-step h3,.usc-qualify__req h3,.usc-band h3,
 .usc-help-box h3,.usc-cases__detail h3,.usc-reviews__title,.usc-answer .usc-answer__big{font-weight:400}
 .usc-h2{letter-spacing:-.01em}
-.usc-hero h1{font-size:46px;line-height:1.15;letter-spacing:-.01em}
+/* Headline on 3 lines on desktop: the dark line ("100% Risk-Free Pre-Settlement Funding") is about
+   16.3em wide in Adobe Caslon Pro, so the size tracks the copy column width (container query units)
+   and that line fits on one row; the light line balances over two. Narrow columns fall back to 4 balanced lines. */
+.usc-hero__grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.usc-hero__copy{container-type:inline-size}
+.usc-hero h1{font-size:40px;font-size:clamp(32px,calc(100cqi / 16.8),48px);line-height:1.15;letter-spacing:-.01em}
 .usc-h1-light{display:block;color:var(--usc-live-slate);text-wrap:balance}
 .usc-h1-dark{display:block;color:var(--usc-live-navy);text-wrap:balance}
 .usc-hero__intro{font-weight:500}
@@ -459,7 +464,9 @@ h1,h2,h3,h4,.usc-h2,.usc-hero h1,.usc-card h3,.usc-step h3,.usc-qualify__req h3,
 
   /* Sections stack in one centered column, as on live. */
   .usc-h2{font-size:30px;line-height:1.2;text-align:center}
-  .usc-hero{padding-top:32px;padding-bottom:48px}
+  .usc-hero{padding-top:20px;padding-bottom:48px}
+  .usc-hero__grid{grid-template-columns:1fr;gap:44px}
+  .usc-hero__media{order:-1}
   .usc-hero__copy{align-items:center;text-align:center}
   .usc-hero h1{font-size:32px}
   .usc-checks{align-items:flex-start;text-align:left;margin-inline:auto}
