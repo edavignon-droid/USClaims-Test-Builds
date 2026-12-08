@@ -553,3 +553,25 @@ h1,h2,h3,h4,.usc-h2,.usc-hero h1,.usc-card h3,.usc-step h3,.usc-qualify__req h3,
   .usc-logo img{height:26px}
   .usc-hbtn--text{padding:2px 8px;font-size:14px}
 }
+
+/* ---------- Desktop header: larger logo; nav in the body font at a lighter weight (live reference, 2026-12-08) ---------- */
+@media (min-width:768px){
+  :root{--usc-header-h:100px}
+  .usc-logo img{height:72px;max-width:340px}
+  .usc-menu__link,.usc-menu__sub a{font-family:var(--usc-font-body);font-weight:300;letter-spacing:.01em}
+  .usc-menu__link{font-size:18px;white-space:nowrap}
+  .usc-menu__sub a{font-size:16px}
+}
+@media (min-width:768px) and (max-width:1439px){
+  .usc-logo img{height:60px}
+  .usc-menu__list{gap:4px 20px}
+  .usc-menu__link{font-size:17px}
+  .usc-header__bar{gap:20px}
+}
+@media (min-width:768px) and (max-width:1279px){
+  :root{--usc-header-h:88px}
+  .usc-logo img{height:52px}
+  .usc-menu__list{gap:4px 14px}
+  .usc-menu__link{font-size:16px}
+  .usc-hbtn{padding:6px 14px}
+}
