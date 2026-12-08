@@ -47,4 +47,4 @@ See `DISCOVERY.md` for findings, deviations and open items.
 - `<pages-url>/homepage-variant/` is this build (`?usc_bundle=control` hides the three test sections)
 - `<pages-url>/testimonials-carousel/` and `<pages-url>/homepage-embed/` are the existing previews
 
-It runs on pushes to `main` (and the `claude/homepage-variant` branch) that touch a build folder, and can also be run by hand from the Actions tab. One-time setup: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+It runs on pushes to `main` that touch a build folder, and can also be run by hand from the Actions tab. One-time setup: **Settings → Pages → Build and deployment → Source: GitHub Actions**.

@@ -8,7 +8,7 @@ name: Deploy builds to GitHub Pages
 # One-time setup: Settings -> Pages -> Build and deployment -> Source: "GitHub Actions".
 on:
   push:
-    branches: ["main", "claude/homepage-variant"]
+    branches: ["main"]
     paths:
       - "homepage-variant/**"
       - "testimonials-carousel/**"
