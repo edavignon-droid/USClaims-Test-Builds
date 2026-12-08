@@ -349,3 +349,23 @@ html[data-usc-bundle="control"] [data-usc-test-section]{display:none!important}
   .usc-calc-form{padding:22px 18px}
 }
 @media (max-width:420px){.usc-calc-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- Mobile hero: image first, full width and uncropped; left-aligned copy; inline checks
+   (same treatment as the live-match build, 2026-12-08) ---------- */
+.usc-hero h1{text-wrap:balance}
+@media (max-width:767px){
+  .usc-hero{padding:0 0 40px}
+  .usc-hero__grid{gap:18px}
+  .usc-hero__media{order:-1;max-width:none;width:100%;justify-self:stretch}
+  .usc-hero__photo{border-radius:0;aspect-ratio:auto;height:auto;min-height:0;object-fit:contain}
+  .usc-hero__badge{display:none}
+  .usc-hero__copy{padding:0 20px;gap:16px}
+  .usc-hero h1{font-size:30px;line-height:1.25;text-wrap:pretty}
+  .usc-hero__intro{font-size:17px;line-height:1.55}
+  .usc-hero__body{font-size:16px;line-height:1.55}
+  .usc-checks{flex-direction:row;flex-wrap:wrap;gap:4px 12px;margin:0;font-size:15px}
+  .usc-checks li{gap:4px}
+  .usc-checks svg{width:15px;height:15px}
+  .usc-hero__cta{margin-top:4px;width:100%}
+  .usc-hero__cta .usc-btn{width:100%}
+}
