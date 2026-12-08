@@ -78,7 +78,7 @@ a:hover{color:var(--usc-blue)}
 
 /* ---------- 2. Hero ---------- */
 .usc-hero{padding:72px var(--usc-pad-x) 64px}
-.usc-hero__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:48px;align-items:center}
+.usc-hero__grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:64px;align-items:center}
 .usc-hero__copy{gap:20px}
 .usc-hero h1{margin:0;font-weight:600;font-size:40px;line-height:1.2;color:var(--usc-navy)}
 .usc-nowrap{white-space:nowrap}
@@ -88,9 +88,9 @@ a:hover{color:var(--usc-blue)}
 .usc-checks li{display:flex;gap:10px;align-items:center}
 .usc-checks svg{flex:none}
 .usc-hero__cta{margin-top:8px}
-.usc-hero__media{position:relative}
-.usc-hero__photo{display:block;width:100%;height:auto;min-height:380px;object-fit:cover;border-radius:48px;background:var(--usc-light-blue)}
-.usc-hero__badge{position:absolute;left:-20px;bottom:-24px;width:150px;height:auto;filter:drop-shadow(0 6px 14px rgba(30,43,95,.25))}
+.usc-hero__media{position:relative;width:100%;max-width:460px;justify-self:end}
+.usc-hero__photo{display:block;width:100%;height:auto;min-height:320px;object-fit:cover;border-radius:40px;background:var(--usc-light-blue)}
+.usc-hero__badge{position:absolute;left:-40px;bottom:-36px;width:210px;height:auto;filter:drop-shadow(0 6px 14px rgba(30,43,95,.25))}
 
 /* ---------- 3. How We Help You Win ---------- */
 .usc-help{padding:80px var(--usc-pad-x);background:var(--usc-navy)}
@@ -119,16 +119,19 @@ a:hover{color:var(--usc-blue)}
 
 /* ---------- 5. Customer reviews ---------- */
 .usc-reviews{padding:72px var(--usc-pad-x);background:var(--usc-blue)}
-.usc-reviews__panel{background:#fff;border-radius:24px;padding:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px;align-items:center}
+.usc-reviews__panel{background:#fff;border-radius:24px;padding:40px;display:grid;grid-template-columns:200px repeat(3,minmax(0,1fr));gap:32px;align-items:start}
 .usc-reviews__summary{gap:6px;align-items:flex-start}
 .usc-reviews__title{font-weight:700;font-size:22px;color:var(--usc-navy)}
-.usc-stars{display:flex;gap:3px}
 .usc-reviews__stat{font-weight:700;font-size:18px;color:var(--usc-strong)}
-.usc-review{border:1px solid var(--usc-gray);border-radius:12px;padding:28px;gap:10px}
-.usc-review__headline{font-weight:700;font-size:24px;line-height:1.3;color:var(--usc-navy)}
+.usc-reviews__source{font-size:13px;color:var(--usc-muted)}
+.usc-reviews__list{display:contents}
+.usc-review{margin:0;border:1px solid var(--usc-gray);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.usc-review blockquote{margin:0}
 .usc-review p{margin:0;font-size:16px;line-height:1.65}
-.usc-review__by{font-size:14px;color:var(--usc-muted)}
-.usc-review__by strong{color:var(--usc-strong)}
+.usc-review__by{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:14px;color:var(--usc-muted)}
+.usc-review__by strong{color:var(--usc-navy);font-size:18px}
+.usc-review__stars{color:var(--usc-blue);letter-spacing:2px}
+.usc-review__verified{flex-basis:100%;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--usc-blue)}
 
 /* ---------- 6. Lawsuit loan vs funding (test: compare) ---------- */
 .usc-vs .usc-wrap{gap:32px}
@@ -257,6 +260,8 @@ html[data-usc-bundle="control"] [data-usc-test-section]{display:none!important}
 
 /* ---------- Responsive (proposal: desktop board only was designed) ---------- */
 @media (max-width:1024px){
+  .usc-reviews__panel{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .usc-reviews__summary{grid-column:1/-1}
   :root{--usc-pad-x:32px;--usc-pad-y:72px}
   .usc-h2{font-size:36px}
 }
@@ -267,12 +272,13 @@ html[data-usc-bundle="control"] [data-usc-test-section]{display:none!important}
   .usc-hero h1{font-size:32px}
   .usc-hero__grid{grid-template-columns:1fr;gap:40px}
   .usc-hero__photo{min-height:0;aspect-ratio:4/3;border-radius:28px}
-  .usc-hero__badge{left:-6px;bottom:-20px;width:112px}
+  .usc-hero__media{justify-self:center}
+  .usc-hero__badge{left:-6px;bottom:-24px;width:150px}
   .usc-help__grid,.usc-how__grid,.usc-qualify__answers,.usc-cases__grid,.usc-states__grid,.usc-faq__grid{grid-template-columns:1fr}
   .usc-qualify__reqs{grid-template-columns:1fr}
   .usc-qualify__req{border-right:0;padding:22px 20px}
   .usc-qualify__req:last-child{border-bottom:0}
-  .usc-reviews__panel{padding:28px 22px;border-radius:16px}
+  .usc-reviews__panel{padding:28px 22px;border-radius:16px;grid-template-columns:1fr;gap:20px}
   .usc-band{padding:24px 22px}
   .usc-nav{order:3;width:100%;gap:6px 20px}
   .usc-faq__grid{gap:32px}
