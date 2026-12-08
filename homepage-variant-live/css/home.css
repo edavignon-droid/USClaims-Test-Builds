@@ -501,4 +501,38 @@ h1,h2,h3,h4,.usc-h2,.usc-hero h1,.usc-card h3,.usc-step h3,.usc-qualify__req h3,
   .usc-case__panel p{font-size:16px}
   .usc-case__panel .usc-btn{width:100%}
 }
-@media (max-width:374px){.usc-header__bar{padding-left:12px;gap:6px}.usc-logo img{height:24px}.usc-hbtn--call svg{display:none}.usc-hbtn--call{padding:0 8px;font-size:13px}}
+
+/* ---------- Mobile hero + header, matched to the live mobile homepage (2026-12-08) ---------- */
+.usc-hbtn--text{display:none}
+@media (max-width:767px){
+  :root{--usc-header-h:132px}
+  .usc-header__bar{position:relative;justify-content:center;padding:14px 16px 12px;row-gap:12px}
+  .usc-logo{margin:0 auto}
+  .usc-logo img{height:46px;max-width:200px}
+  .usc-header__actions{flex-basis:100%;justify-content:center;margin:0}
+  .usc-hbtn--call{display:none}
+  .usc-hbtn--text{display:inline-flex;min-height:46px;padding:4px 22px;border:2px solid var(--usc-green);border-radius:0;background:#fff;color:var(--usc-green);font-size:16px;font-weight:500;letter-spacing:.04em}
+  .usc-hbtn--text small{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:400}
+  .usc-hbtn--text:hover{background:var(--usc-green);color:#fff}
+  .usc-burger{position:absolute;top:16px;right:8px;margin:0;width:40px;height:40px}
+  .usc-burger__bars{left:10px;width:20px;top:19px}
+  .usc-burger__bars::before{top:-6px}.usc-burger__bars::after{top:6px}
+  .usc-burger[aria-expanded="true"] .usc-burger__bars::before{transform:translateY(6px) rotate(45deg)}
+  .usc-burger[aria-expanded="true"] .usc-burger__bars::after{transform:translateY(-6px) rotate(-45deg)}
+  .usc-menu{margin-top:4px}
+
+  .usc-hero{padding:0 0 40px}
+  .usc-hero__grid{gap:18px}
+  .usc-hero__media{order:-1;max-width:none;width:100%}
+  .usc-hero__photo{border-radius:0;aspect-ratio:6/5;min-height:0}
+  .usc-hero__badge{display:none}
+  .usc-hero__copy{padding:0 16px;align-items:flex-start;text-align:left;gap:16px}
+  .usc-hero h1{font-size:31px;line-height:1.25;text-wrap:pretty}
+  .usc-h1-light,.usc-h1-dark{display:inline;text-wrap:wrap}
+  .usc-hero__intro{font-size:17px;line-height:1.55}
+  .usc-hero__body{font-size:16px;line-height:1.55}
+  .usc-checks{flex-direction:row;flex-wrap:wrap;gap:4px 12px;margin:0;font-size:15px;align-items:center}
+  .usc-checks li{gap:4px}
+  .usc-checks svg{width:15px;height:15px}
+  .usc-hero__cta{margin-top:4px}
+}
