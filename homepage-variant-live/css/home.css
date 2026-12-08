@@ -524,7 +524,7 @@ h1,h2,h3,h4,.usc-h2,.usc-hero h1,.usc-card h3,.usc-step h3,.usc-qualify__req h3,
   .usc-hero{padding:0 0 40px}
   .usc-hero__grid{gap:18px}
   .usc-hero__media{order:-1;max-width:none;width:100%}
-  .usc-hero__photo{border-radius:0;aspect-ratio:6/5;min-height:0}
+  .usc-hero__photo{border-radius:0;aspect-ratio:auto;height:auto;min-height:0;object-fit:contain}
   .usc-hero__badge{display:none}
   .usc-hero__copy{padding:0 16px;align-items:flex-start;text-align:left;gap:16px}
   .usc-hero h1{font-size:31px;line-height:1.25;text-wrap:pretty}
