@@ -68,6 +68,7 @@ a:hover{color:var(--usc-blue)}
 /* ---------- 1. Header ---------- */
 .usc-header{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;padding:18px var(--usc-pad-x);background:#fff;border-bottom:1px solid var(--usc-gray)}
 .usc-logo{font-weight:700;font-size:26px;letter-spacing:.02em;color:var(--usc-navy);line-height:1;text-decoration:none}
+.usc-logo img{display:block;height:40px;width:auto;max-width:200px}
 .usc-nav{display:flex;flex-wrap:wrap;gap:8px 32px;font-size:15px}
 .usc-nav a{color:var(--usc-text);text-decoration:none}
 .usc-nav a:hover{color:var(--usc-blue)}
@@ -279,6 +280,7 @@ html[data-usc-bundle="control"] [data-usc-test-section]{display:none!important}
 @media (max-width:420px){
   .usc-hero h1{font-size:28px}
   .usc-header__call{display:none}
+  .usc-logo img{height:32px}
   .usc-btn{padding:0 24px}
 }
 
