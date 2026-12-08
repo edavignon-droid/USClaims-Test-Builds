@@ -536,3 +536,20 @@ h1,h2,h3,h4,.usc-h2,.usc-hero h1,.usc-card h3,.usc-step h3,.usc-qualify__req h3,
   .usc-checks svg{width:15px;height:15px}
   .usc-hero__cta{margin-top:4px}
 }
+
+/* ---------- Mobile header, one row: logo, Text Us button, menu (shorter header than live) ---------- */
+@media (max-width:767px){
+  :root{--usc-header-h:68px}
+  .usc-header__bar{justify-content:flex-start;flex-wrap:wrap;padding:10px 6px 10px 16px;column-gap:10px;row-gap:0}
+  .usc-logo{margin:0}
+  .usc-logo img{height:34px;max-width:150px}
+  .usc-header__actions{flex-basis:auto;margin-left:auto;gap:4px}
+  .usc-hbtn--text{min-height:44px;padding:2px 12px;font-size:15px;white-space:nowrap}
+  .usc-hbtn--text small{font-size:10px}
+  .usc-burger{position:relative;top:auto;right:auto}
+  .usc-menu{margin-top:10px}
+}
+@media (max-width:374px){
+  .usc-logo img{height:26px}
+  .usc-hbtn--text{padding:2px 8px;font-size:14px}
+}

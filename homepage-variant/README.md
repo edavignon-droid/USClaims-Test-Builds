@@ -1,6 +1,8 @@
 # USClaims homepage variant: static build
 
-A static build of the refreshed USClaims desktop homepage. It includes the bundled SEO/CRO test sections, the video testimonials (using the drop-in from `../homepage-embed/`), the calculator (control variant) and the US map. The build sources it needs from the design handoff are copied into `source/` and `calculator/`.
+As of 2026-12-08 this page matches `../usclaims-homepage-live/` (live header and nav, Caslon 400 weights, live mobile layout); see that README. The only difference is the mobile header: here the Text Us button sits under the logo, as on live; the live-match build keeps it in the top row.
+
+A static build of the refreshed USClaims desktop homepage. It includes the bundled SEO/CRO test sections, the video testimonials, the calculator (control variant) and the US map. Inputs are in `../docs/usclaims-homepage-handoff/` (design, specs, sections, calculator math) plus the client's testimonials drop-in.
 
 Open `index.html` in a browser. There are no dependencies and no server is needed.
 
@@ -41,10 +43,6 @@ See `DISCOVERY.md` for findings, deviations and open items.
 
 ## Review deploy (GitHub Pages)
 
-`.github/workflows/deploy-pages.yml` publishes this repo's builds after running this folder's math and static tests:
+`.github/workflows/deploy-pages-usclaims.yml` deploys on every push to `claude/relaxed-hawking-4if6js` that touches this folder, and can also be run by hand from the Actions tab. It runs the math and static tests first. It then publishes `<pages-url>/usclaims-homepage/` next to `<pages-url>/cleo/`, with a small index page at the root. The repo has a single Pages site, so a later deploy from the cleo workflow replaces this one.
 
-- `<pages-url>/` is an index page linking every build
-- `<pages-url>/homepage-variant/` is this build (`?usc_bundle=control` hides the three test sections)
-- `<pages-url>/testimonials-carousel/` and `<pages-url>/homepage-embed/` are the existing previews
-
-It runs on pushes to `main` that touch a build folder, and can also be run by hand from the Actions tab. One-time setup: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+One-time setup: **Settings → Pages → Source: GitHub Actions**. The workflow token cannot turn Pages on, which is why earlier deploys in this repo failed at "Configure Pages". Private repositories need a paid plan for Pages, and the published site is publicly reachable even though the repo is private.

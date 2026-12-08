@@ -7,27 +7,92 @@
 <meta name="robots" content="noindex">
 <!-- Test-bundle switch: resolve before first paint so control never flashes the bundle sections. -->
 <script src="js/usc-bundle-switch.js"></script>
-<!-- TODO(verify): load the site's Adobe Fonts kit (Adobe Caslon Pro 600/700, Futura PT 400-700) here.
-     Kit id unknown; the stand-in Google fonts from the design are intentionally not shipped. -->
+<!-- Adobe Fonts kits used by the live site (adobe-caslon-pro, futura-pt). -->
+<link rel="stylesheet" href="https://use.typekit.net/cis6iuz.css">
+<link rel="stylesheet" href="https://use.typekit.net/yvu7nno.css">
 <link rel="stylesheet" href="css/usc-testimonials.css">
 <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 
-<!-- 1. HEADER -->
-<header class="usc-header">
-  <!-- TODO(verify): logo hotlinked from the live media library. -->
-  <a class="usc-logo" href="https://usclaims.com/"><img src="https://usclaims.com/wp-content/uploads/2021/03/usc-logo-2021.svg" alt="USClaims" width="230" height="54"></a>
-  <nav class="usc-nav" aria-label="Primary">
-    <a href="#" data-link-todo="what-we-fund">What We Fund</a>
-    <a href="#" data-link-todo="how-it-works">How it Works</a>
-    <a href="#" data-link-todo="for-attorneys">For Attorneys</a>
-    <a href="#" data-link-todo="for-brokers">For Brokers</a>
-  </nav>
-  <div class="usc-header__actions">
-    <div class="usc-header__call">Call toll-free<br><a href="tel:+18778725246">(877) 872-5246</a></div>
-    <a class="usc-btn usc-btn--compact" href="https://usclaims.com/how-to-apply/">Request Funding</a>
+<!-- 1. HEADER (matches the live usclaims.com header: nav, dropdowns, call button, mobile menu).
+     Live shows "Get Started" on the green button; kept as "Request Funding" per the project CTA rule. -->
+<header class="usc-header" data-usc-header>
+  <div class="usc-header__bar">
+    <!-- TODO(verify): logo hotlinked from the live media library. -->
+    <a class="usc-logo" href="https://usclaims.com/"><img src="https://usclaims.com/wp-content/uploads/2021/03/usc-logo-2021.svg" alt="USClaims" width="230" height="54"></a>
+    <nav class="usc-menu" id="usc-menu" aria-label="Primary">
+    <ul class="usc-menu__list">
+      <li class="usc-menu__item usc-menu__item--has-sub usc-menu__item--mega">
+        <a class="usc-menu__link" href="https://usclaims.com/pre-settlement-funding/">What We Fund</a><button class="usc-menu__toggle" type="button" aria-expanded="false" aria-controls="usc-sub-1"><span class="sr-only">What We Fund menu</span><svg class="usc-caret" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <ul class="usc-menu__sub" id="usc-sub-1">
+          <li><a href="https://usclaims.com/pre-settlement-funding/animal-bite/">Animal Bite</a></li>
+          <li><a href="https://usclaims.com/pre-settlement-funding/appeals/">Appeals</a></li>
+          <li><a href="https://usclaims.com/pre-settlement-funding/asbestos-mesothelioma-lawsuit-funding">Asbestos / Mesothelioma</a></li>
+          <li><a href="https://usclaims.com/pre-settlement-funding/assault/">Assault</a></li>
+          <li><a href="https://usclaims.com/pre-settlement-funding/bicycle-accident-settlement/">Bicycle Accidents</a></li>
+          <li><a href="https://usclaims.com/pre-settlement-funding/birth-injury-lawsuit-settlement/">Birth Injury</a></li>
+          <li><a href="https://usclaims.com/pre-settlement-funding/boating-accident-settlement/">Boating Accidents</a></li>
+          <li><a href="https://usclaims.com/pre-settlement-funding/burn-injury-lawsuit-settlement/">Burn Injury</a></li>
+          <li><a href="https://usclaims.com/pre-settlement-funding/auto-accidents/">Car Accidents</a></li>
+          <li><a href="https://usclaims.com/pre-settlement-funding/catastrophic-injury-settlement/">Catastrophic Injury</a></li>
+          <li><a href="https://usclaims.com/pre-settlement-funding/construction-site-accident-settlement/">Construction Site Accidents</a></li>
+          <li><a href="https://usclaims.com/pre-settlement-funding/dangerous-pharmaceutical-drugs-lawsuit-settlement">Defective Pharmaceuticals</a></li>
+          <li><a href="https://usclaims.com/pre-settlement-funding/defective-product-injury-2/">Defective Medical Devices</a></li>
+          <li><a href="https://usclaims.com/pre-settlement-funding/employment-discrimination/">Employment Discrimination</a></li>
+          <li><a href="https://usclaims.com/pre-settlement-funding/fela-matters/">FELA (Federal Employers Liability Act)</a></li>
+          <li><a href="https://usclaims.com/pre-settlement-funding/medical-malpractice/">Medical Malpractice</a></li>
+          <li><a href="https://usclaims.com/pre-settlement-funding/motorcycle-accident-settlement/">Motorcycle Accidents</a></li>
+          <li><a href="https://usclaims.com/pre-settlement-funding/nursing-home-abuse-neglect-settlement/">Nursing Home Abuse</a></li>
+          <li><a href="https://usclaims.com/pre-settlement-funding/personal-injury-settlement/">Personal Injury</a></li>
+          <li><a href="https://usclaims.com/pre-settlement-funding/product-liability-lawsuit-settlement">Product Liability</a></li>
+          <li><a href="https://usclaims.com/pre-settlement-funding/sexual-abuse/">Sexual Assault</a></li>
+          <li><a href="https://usclaims.com/pre-settlement-funding/slip-and-fail/">Slip and Fall</a></li>
+          <li><a href="https://usclaims.com/pre-settlement-funding/spinal-cord-injury-settlement/">Spinal Cord Injury</a></li>
+          <li><a href="https://usclaims.com/pre-settlement-funding/civil-rights/">State &amp; Federal Civil Rights</a></li>
+          <li><a href="https://usclaims.com/pre-settlement-funding/surgery-funding/">Surgery Funding</a></li>
+          <li><a href="https://usclaims.com/pre-settlement-funding/mass-transit-accidents/">Train, Subway and Taxi</a></li>
+          <li><a href="https://usclaims.com/pre-settlement-funding/truck-accident-settlement/">Truck Accidents</a></li>
+          <li><a href="https://usclaims.com/pre-settlement-funding/quitam/">Whistleblowing / Qui Tam</a></li>
+          <li><a href="https://usclaims.com/pre-settlement-funding/workplace-negligence/">Workplace Accidents</a></li>
+          <li><a href="https://usclaims.com/pre-settlement-funding/wrongful-death-lawsuit-settlement/">Wrongful Death</a></li>
+        </ul>
+      </li>
+      <li class="usc-menu__item usc-menu__item--has-sub">
+        <a class="usc-menu__link" href="https://usclaims.com/how-it-works/">How it Works</a><button class="usc-menu__toggle" type="button" aria-expanded="false" aria-controls="usc-sub-2"><span class="sr-only">How it Works menu</span><svg class="usc-caret" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <ul class="usc-menu__sub" id="usc-sub-2">
+          <li><a href="https://usclaims.com/how-it-works/customer-testimonials/">USClaims Customer Testimonials</a></li>
+          <li><a href="https://usclaims.com/frequently-asked-questions/">FAQ’s</a></li>
+          <li><a href="https://usclaims.com/educational-resources/">Educational Resources</a></li>
+          <li><a href="https://usclaims.com/how-to-apply/contact-funding-team/">About Us</a></li>
+          <li><a href="https://usclaims.com/pre-settlement-funding-glossary/">Glossary</a></li>
+        </ul>
+      </li>
+      <li class="usc-menu__item usc-menu__item--has-sub">
+        <a class="usc-menu__link" href="https://usclaims.com/attorneys/">For Attorneys</a><button class="usc-menu__toggle" type="button" aria-expanded="false" aria-controls="usc-sub-3"><span class="sr-only">For Attorneys menu</span><svg class="usc-caret" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <ul class="usc-menu__sub" id="usc-sub-3">
+          <li><a href="https://usclaims.com/attorneys/lending/">Attorney Loan Program</a></li>
+          <li><a href="https://usclaims.com/news-and-tips/">News &amp; Tips</a></li>
+          <li><a href="https://usclaims.com/attorneys/attorney-testimonials/">Attorney’s Testimonials</a></li>
+          <li><a href="https://usclaims.com/ny-litigation-funding-act/">NY Litigation Funding Act FAQs</a></li>
+          <li><a href="https://usclaims.com/ohio-revised-non-recourse-litigation-funding-regulations/">Ohio Litigation Funding Act FAQs</a></li>
+          <li><a href="https://usclaims.com/smart-advocate/">USClaims + SmartAdvocate Integration</a></li>
+        </ul>
+      </li>
+      <li class="usc-menu__item"><a class="usc-menu__link" href="https://usclaims.com/broker-program/">For Brokers</a></li>
+      <li class="usc-menu__item usc-menu__item--mobile"><a class="usc-menu__link" href="https://usclaims.com/how-to-apply/">Request Funding</a></li>
+      <li class="usc-menu__item usc-menu__item--mobile"><a class="usc-menu__link" href="tel:+18778725246"><span class="usc-menu__small">Call toll free</span> (877) USClaims</a></li>
+    </ul>
+    </nav>
+    <div class="usc-header__actions">
+      <a class="usc-hbtn usc-hbtn--outline" href="tel:+18778725246"><small>Call toll-free</small><span>(877) USClaims</span></a>
+      <a class="usc-hbtn usc-hbtn--solid" href="https://usclaims.com/how-to-apply/">Request Funding</a>
+      <!-- Live opens a click-to-text modal here; this preview uses an sms: link. -->
+      <a class="usc-hbtn usc-hbtn--text" href="sms:+18664287975"><small>Text Us</small><span>(866) 428-7975</span></a>
+      <a class="usc-hbtn usc-hbtn--call" href="tel:+18778725246"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>(877) USClaims</span></a>
+      <button class="usc-burger" type="button" aria-expanded="false" aria-controls="usc-menu" data-usc-burger><span class="sr-only">Menu</span><span class="usc-burger__bars" aria-hidden="true"></span></button>
+    </div>
   </div>
 </header>
 
@@ -37,7 +102,7 @@
 <section class="usc-hero">
   <div class="usc-wrap usc-wrap--wide usc-hero__grid">
     <div class="usc-stack usc-hero__copy">
-      <h1>The Smarter Lawsuit Loan Alternative: 100% <span class="usc-nowrap">Risk-Free</span> <span class="usc-nowrap">Pre-Settlement</span> Funding</h1>
+      <h1><span class="usc-h1-light">The Smarter Lawsuit Loan Alternative: </span><span class="usc-h1-dark">100% <span class="usc-nowrap">Risk-Free</span> <span class="usc-nowrap">Pre-Settlement</span> Funding</span></h1>
       <p class="usc-hero__intro">Don’t settle for less because of financial stress. Get the cash you need to stay on your feet while your lawyer fights for the full value of your case.</p>
       <p class="usc-hero__body">Since 1996, we’ve helped thousands of people save their homes and pay their bills while waiting for a settlement. Request funding in 3 minutes—get your approval in 24 hours.*</p>
       <ul class="usc-checks">
@@ -317,21 +382,254 @@
   </div>
 </section>
 
-<!-- 10. CASES WE FUND (design shows the first item selected; only its detail copy is supplied) -->
+<!-- 10. CASES WE FUND. Case names and descriptions copied verbatim from the live homepage (2026-12-08).
+     Desktop: list + detail. Mobile: accordion with "See More Cases", as on live. -->
 <section class="usc-section usc-cases">
   <div class="usc-wrap usc-stack">
     <h2 class="usc-h2">Cases We Fund</h2>
-    <div class="usc-grid usc-cases__grid">
-      <ul class="usc-cases__list">
-        <li aria-current="true">Animal Bites</li><li>Appeals</li><li>Asbestos / Mesothelioma</li><li>Bicycle Accidents</li><li>Birth Injuries</li><li>Boating Accidents</li><li>Burn Injury</li>
-      </ul>
-      <div class="usc-stack usc-cases__detail">
-        <h3>Animal Bites</h3>
-        <p>Some of the common types of Animal Bite and Animal Injury cases which result in claims for compensation may include: Dog Bite Injury, Infection After Dog Bite, Other Animal Bite.</p>
-        <p><strong>To learn more, request funding or call <a href="tel:+18778725246">(877) 872-5246</a>.</strong></p>
-        <div><a class="usc-btn usc-btn--compact" href="https://usclaims.com/how-to-apply/">Request Funding</a></div>
+    <div class="usc-cases__list" data-usc-cases>
+      <div class="usc-case is-open">
+        <h3 class="usc-case__name"><button type="button" id="usc-case-b0" aria-expanded="true" aria-controls="usc-case-p0">Animal Bite</button></h3>
+        <div class="usc-case__panel" id="usc-case-p0" role="region" aria-labelledby="usc-case-b0">
+          <p>Some of the common types of Animal Bite and Animal Injury cases which result in claims for compensation may include; Dog Bite Injury, Infection After Dog Bite, Other Animal Bite.</p>
+          <p><strong>To learn more, request funding or call <a href="tel:+18778725246">(877) 872-5246</a>.</strong></p>
+          <div><a class="usc-btn usc-btn--compact" href="https://usclaims.com/how-to-apply/">Request Funding</a></div>
+        </div>
+      </div>
+      <div class="usc-case">
+        <h3 class="usc-case__name"><button type="button" id="usc-case-b1" aria-expanded="false" aria-controls="usc-case-p1">Appeals</button></h3>
+        <div class="usc-case__panel" id="usc-case-p1" role="region" aria-labelledby="usc-case-b1" hidden>
+          <p>Some of the common types of Appeal cases which result claims for compensation may include; Grounds for Appeal in Civil Cases, Criminal Appeal, Federal Appeals, State Court Appeals, Civil Appeals, Supreme Court Appeals, Federal Habeas Corpus Petitions</p>
+          <p><strong>To learn more, request funding or call <a href="tel:+18778725246">(877) 872-5246</a>.</strong></p>
+          <div><a class="usc-btn usc-btn--compact" href="https://usclaims.com/how-to-apply/">Request Funding</a></div>
+        </div>
+      </div>
+      <div class="usc-case">
+        <h3 class="usc-case__name"><button type="button" id="usc-case-b2" aria-expanded="false" aria-controls="usc-case-p2">Asbestos / Mesothelioma</button></h3>
+        <div class="usc-case__panel" id="usc-case-p2" role="region" aria-labelledby="usc-case-b2" hidden>
+          <p>Some of the common types of Asbestos and Mesothelioma cases which result in injuries and claims for compensation may include; Asbestos Exposure Lawsuit, Mesothelioma Lawsuit, Asbestosis in Lungs.</p>
+          <p><strong>To learn more, request funding or call <a href="tel:+18778725246">(877) 872-5246</a>.</strong></p>
+          <div><a class="usc-btn usc-btn--compact" href="https://usclaims.com/how-to-apply/">Request Funding</a></div>
+        </div>
+      </div>
+      <div class="usc-case">
+        <h3 class="usc-case__name"><button type="button" id="usc-case-b3" aria-expanded="false" aria-controls="usc-case-p3">Bicycle Accidents</button></h3>
+        <div class="usc-case__panel" id="usc-case-p3" role="region" aria-labelledby="usc-case-b3" hidden>
+          <p>Some of the common types of Bicycle Accident cases which result in injuries and claims for compensation may include; Bike vs. Car Accident, Hit and Run Bicycle Accident, Child Bike Accident.</p>
+          <p><strong>To learn more, request funding or call <a href="tel:+18778725246">(877) 872-5246</a>.</strong></p>
+          <div><a class="usc-btn usc-btn--compact" href="https://usclaims.com/how-to-apply/">Request Funding</a></div>
+        </div>
+      </div>
+      <div class="usc-case">
+        <h3 class="usc-case__name"><button type="button" id="usc-case-b4" aria-expanded="false" aria-controls="usc-case-p4">Birth Injury</button></h3>
+        <div class="usc-case__panel" id="usc-case-p4" role="region" aria-labelledby="usc-case-b4" hidden>
+          <p>Some of the common types of Birth Injury cases which result in claims for compensation may include; Facial Paralysis, Brain Injuries, Fractures, Cephalohematoma, Paralysis, Bone Fractures, Perinatal Asphyxia (When a baby does not receive sufficient oxygen, Erbs Palsy Claim, Forcepts Birth Injury, Cerebral Palsy.</p>
+          <p><strong>To learn more, request funding or call <a href="tel:+18778725246">(877) 872-5246</a>.</strong></p>
+          <div><a class="usc-btn usc-btn--compact" href="https://usclaims.com/how-to-apply/">Request Funding</a></div>
+        </div>
+      </div>
+      <div class="usc-case">
+        <h3 class="usc-case__name"><button type="button" id="usc-case-b5" aria-expanded="false" aria-controls="usc-case-p5">Boating Accidents</button></h3>
+        <div class="usc-case__panel" id="usc-case-p5" role="region" aria-labelledby="usc-case-b5" hidden>
+          <p>Some of the common types of Boating Accident cases which result in claims for compensation may include; Operator or Passenger Recklessness, Operator Inexperience, Boating While Under the Influence, Boating While Intoxicated, Equipment Failure, Improper Lookout, Speeding, Boating While Intoxicated, Boat Propeller Accident</p>
+          <p><strong>To learn more, request funding or call <a href="tel:+18778725246">(877) 872-5246</a>.</strong></p>
+          <div><a class="usc-btn usc-btn--compact" href="https://usclaims.com/how-to-apply/">Request Funding</a></div>
+        </div>
+      </div>
+      <div class="usc-case">
+        <h3 class="usc-case__name"><button type="button" id="usc-case-b6" aria-expanded="false" aria-controls="usc-case-p6">Burn Injury</button></h3>
+        <div class="usc-case__panel" id="usc-case-p6" role="region" aria-labelledby="usc-case-b6" hidden>
+          <p>Some of the common types of Burn Injury cases which result in claims for compensation may include; Chemical Fire, Inhalation Injury, Scald Burn/ Injury, Faulty electrical wiring, Defective products (like smoke detectors and portable heaters), Defective automobile Workplace fires, Gas explosions, Electrocutions, Chemical burns.</p>
+          <p><strong>To learn more, request funding or call <a href="tel:+18778725246">(877) 872-5246</a>.</strong></p>
+          <div><a class="usc-btn usc-btn--compact" href="https://usclaims.com/how-to-apply/">Request Funding</a></div>
+        </div>
+      </div>
+      <div class="usc-case" data-usc-more>
+        <h3 class="usc-case__name"><button type="button" id="usc-case-b7" aria-expanded="false" aria-controls="usc-case-p7">Car Accidents</button></h3>
+        <div class="usc-case__panel" id="usc-case-p7" role="region" aria-labelledby="usc-case-b7" hidden>
+          <p>Some of the common types of Car Accident cases which result in claims for compensation may include; Rear End Accident, Sideswipe Accident, Broadside Collision, Back Injury from Car Accident, Concussion from Car Accident, Drowsy Driving</p>
+          <p><strong>To learn more, request funding or call <a href="tel:+18778725246">(877) 872-5246</a>.</strong></p>
+          <div><a class="usc-btn usc-btn--compact" href="https://usclaims.com/how-to-apply/">Request Funding</a></div>
+        </div>
+      </div>
+      <div class="usc-case" data-usc-more>
+        <h3 class="usc-case__name"><button type="button" id="usc-case-b8" aria-expanded="false" aria-controls="usc-case-p8">Catastrophic Injury</button></h3>
+        <div class="usc-case__panel" id="usc-case-p8" role="region" aria-labelledby="usc-case-b8" hidden>
+          <p>Some of the common types of Catostrphic Injury cases which result in claims for compensation may include; Amputation Compensation, Orthopedic Injuries, Crush Injury, Traumatic Brain Injury, Severe Burns, Spinal Cord Injuries, Eye injury / Vision or Hearing Loss.</p>
+          <p><strong>To learn more, request funding or call <a href="tel:+18778725246">(877) 872-5246</a>.</strong></p>
+          <div><a class="usc-btn usc-btn--compact" href="https://usclaims.com/how-to-apply/">Request Funding</a></div>
+        </div>
+      </div>
+      <div class="usc-case" data-usc-more>
+        <h3 class="usc-case__name"><button type="button" id="usc-case-b9" aria-expanded="false" aria-controls="usc-case-p9">Construction Site Accidents</button></h3>
+        <div class="usc-case__panel" id="usc-case-p9" role="region" aria-labelledby="usc-case-b9" hidden>
+          <p>Some of the common types of Construction Site Accident cases which result in claims for compensation may include; Crane Accidents, Scaffolding Accidents, Forklift Accidents, Chemical Spills, Electrical Incidents, Welding Accidents, Heavy Equipment/ Machinery Accidents.</p>
+          <p><strong>To learn more, request funding or call <a href="tel:+18778725246">(877) 872-5246</a>.</strong></p>
+          <div><a class="usc-btn usc-btn--compact" href="https://usclaims.com/how-to-apply/">Request Funding</a></div>
+        </div>
+      </div>
+      <div class="usc-case" data-usc-more>
+        <h3 class="usc-case__name"><button type="button" id="usc-case-b10" aria-expanded="false" aria-controls="usc-case-p10">Defective Pharmaceuticals</button></h3>
+        <div class="usc-case__panel" id="usc-case-p10" role="region" aria-labelledby="usc-case-b10" hidden>
+          <p>Some of the common types of Defective Phatmaceutical cases which result in claims for compensation may include; Actos Lawsuit, Accutane Lawsuit, Pradaxa Lawsuit, Risperdal Lawsuit, Reglan Lawsuit, Yaz Lawsuit, Xarelto Lawsuit, Depakote Lawsuit.</p>
+          <p><strong>To learn more, request funding or call <a href="tel:+18778725246">(877) 872-5246</a>.</strong></p>
+          <div><a class="usc-btn usc-btn--compact" href="https://usclaims.com/how-to-apply/">Request Funding</a></div>
+        </div>
+      </div>
+      <div class="usc-case" data-usc-more>
+        <h3 class="usc-case__name"><button type="button" id="usc-case-b11" aria-expanded="false" aria-controls="usc-case-p11">Defective Medical Devices</button></h3>
+        <div class="usc-case__panel" id="usc-case-p11" role="region" aria-labelledby="usc-case-b11" hidden>
+          <p>Some of the common types of Defective Medical Devices cases which result in claims for compensation may include; Hernia Mesh Recall, IVC Filter Lawsuit, Power Morcellator Lawsuit, Spinal Cord Stimulators, Metal Hip Replacements, IVC Blood Clot Filters, Transvaginal Mesh, Surgical Errors from the da Vinci Surgical System, Pacemakers.</p>
+          <p><strong>To learn more, request funding or call <a href="tel:+18778725246">(877) 872-5246</a>.</strong></p>
+          <div><a class="usc-btn usc-btn--compact" href="https://usclaims.com/how-to-apply/">Request Funding</a></div>
+        </div>
+      </div>
+      <div class="usc-case" data-usc-more>
+        <h3 class="usc-case__name"><button type="button" id="usc-case-b12" aria-expanded="false" aria-controls="usc-case-p12">Employment Discrimination</button></h3>
+        <div class="usc-case__panel" id="usc-case-p12" role="region" aria-labelledby="usc-case-b12" hidden>
+          <p>Some of the common types of Employment Discrimination cases which result in claims for compensation may include; Age Discrimination, Disability Discrimination, Gender Discrimination, Pregnancy Discrimination, National Origin Discrimination, Race Discrimination, Sexual Orientation Discrimination, Religious Discrimination, Retaliation.</p>
+          <p><strong>To learn more, request funding or call <a href="tel:+18778725246">(877) 872-5246</a>.</strong></p>
+          <div><a class="usc-btn usc-btn--compact" href="https://usclaims.com/how-to-apply/">Request Funding</a></div>
+        </div>
+      </div>
+      <div class="usc-case" data-usc-more>
+        <h3 class="usc-case__name"><button type="button" id="usc-case-b13" aria-expanded="false" aria-controls="usc-case-p13">Enviromental / Toxic Tort</button></h3>
+        <div class="usc-case__panel" id="usc-case-p13" role="region" aria-labelledby="usc-case-b13" hidden>
+          <p>Some of the common types of Enviornmental / Toxic Tort cases which result in claims for compensation may include; Benzene Exposure, Lead Exposure, Toxic Mold Exposure, Pesticides and Herbicides, Carbon Monoxide, Noxious Gases, Toxic Landfill Waste, Chemicals from Pharmaceutical Drugs.</p>
+          <p><strong>To learn more, request funding or call <a href="tel:+18778725246">(877) 872-5246</a>.</strong></p>
+          <div><a class="usc-btn usc-btn--compact" href="https://usclaims.com/how-to-apply/">Request Funding</a></div>
+        </div>
+      </div>
+      <div class="usc-case" data-usc-more>
+        <h3 class="usc-case__name"><button type="button" id="usc-case-b14" aria-expanded="false" aria-controls="usc-case-p14">FELA (Federal Employers Liability Act)</button></h3>
+        <div class="usc-case__panel" id="usc-case-p14" role="region" aria-labelledby="usc-case-b14" hidden>
+          <p>Some of the common types of FELA cases which result in claims for compensation may include; Train Derailment, Railroad Workers Cancer, Railroad Back Injury, Crossing Signal Malfunctions, Train Tracks Defects, Conductor Negligence, Failure to Provide Adequate Training, Improper Maintenance of a Train, Defective Equipment, Collisions with Passenger Vehicles or Other Trains, Exposure to toxic substances.</p>
+          <p><strong>To learn more, request funding or call <a href="tel:+18778725246">(877) 872-5246</a>.</strong></p>
+          <div><a class="usc-btn usc-btn--compact" href="https://usclaims.com/how-to-apply/">Request Funding</a></div>
+        </div>
+      </div>
+      <div class="usc-case" data-usc-more>
+        <h3 class="usc-case__name"><button type="button" id="usc-case-b15" aria-expanded="false" aria-controls="usc-case-p15">Medical Malpractice</button></h3>
+        <div class="usc-case__panel" id="usc-case-p15" role="region" aria-labelledby="usc-case-b15" hidden>
+          <p>Some of the common types of Medical Malpractice cases which result in claims for compensation may include; Hospital Negligence, Misdiagnosis Lawsuit, Surgical Error Lawsuit, Dental Malpractice, Emergency Room Errors, MedicationEerrors, Anesthesia Errors, Psychiatric Malpractice.</p>
+          <p><strong>To learn more, request funding or call <a href="tel:+18778725246">(877) 872-5246</a>.</strong></p>
+          <div><a class="usc-btn usc-btn--compact" href="https://usclaims.com/how-to-apply/">Request Funding</a></div>
+        </div>
+      </div>
+      <div class="usc-case" data-usc-more>
+        <h3 class="usc-case__name"><button type="button" id="usc-case-b16" aria-expanded="false" aria-controls="usc-case-p16">Motorcycle Accidents</button></h3>
+        <div class="usc-case__panel" id="usc-case-p16" role="region" aria-labelledby="usc-case-b16" hidden>
+          <p>Some of the common types of Motorcycle Accident cases which result in claims for compensation may include; Rear End Motorcycle Accident, Hit and Run Motorcycle Accident, Motorcycle Lane Splitting Accident, Excessive Speed Motorcycle Accidents Driving Under the Influence, Dangerous Road Conditions, Left-Turn Collisions.</p>
+          <p><strong>To learn more, request funding or call <a href="tel:+18778725246">(877) 872-5246</a>.</strong></p>
+          <div><a class="usc-btn usc-btn--compact" href="https://usclaims.com/how-to-apply/">Request Funding</a></div>
+        </div>
+      </div>
+      <div class="usc-case" data-usc-more>
+        <h3 class="usc-case__name"><button type="button" id="usc-case-b17" aria-expanded="false" aria-controls="usc-case-p17">Nursing Home Abuse</button></h3>
+        <div class="usc-case__panel" id="usc-case-p17" role="region" aria-labelledby="usc-case-b17" hidden>
+          <p>Some of the common types of Nursing Home Abuse cases which result in claims for compensation may include; Falls in Nursing Homes, BedSore Lawsuit, Nursing Home Negligence, Physical Abuse, Sexual Abuse, Emotional Abuse, Financial Exploitation, Abandonment, Overmedicating, Wrong Medication, Missed Medication, Misdiagnosis, Under Medicating, Underfeeding, Broken Bones, Sepsis, Hygiene Issues, including soiled linens or clothing, Negligence.</p>
+          <p><strong>To learn more, request funding or call <a href="tel:+18778725246">(877) 872-5246</a>.</strong></p>
+          <div><a class="usc-btn usc-btn--compact" href="https://usclaims.com/how-to-apply/">Request Funding</a></div>
+        </div>
+      </div>
+      <div class="usc-case" data-usc-more>
+        <h3 class="usc-case__name"><button type="button" id="usc-case-b18" aria-expanded="false" aria-controls="usc-case-p18">Pedestrian Accident</button></h3>
+        <div class="usc-case__panel" id="usc-case-p18" role="region" aria-labelledby="usc-case-b18" hidden>
+          <p>Some of the common types of Pedestrian Accident cases which result in claims for compensation may include; Fatal Pedestrian Accident, Pedestrian Hit and Run, Crosswalk Accident, School Zone Accidents, Parking Lot Accidents.</p>
+          <p><strong>To learn more, request funding or call <a href="tel:+18778725246">(877) 872-5246</a>.</strong></p>
+          <div><a class="usc-btn usc-btn--compact" href="https://usclaims.com/how-to-apply/">Request Funding</a></div>
+        </div>
+      </div>
+      <div class="usc-case" data-usc-more>
+        <h3 class="usc-case__name"><button type="button" id="usc-case-b19" aria-expanded="false" aria-controls="usc-case-p19">Slip and Fall</button></h3>
+        <div class="usc-case__panel" id="usc-case-p19" role="region" aria-labelledby="usc-case-b19" hidden>
+          <p>Some of the common types of Slip and Fall cases which result in claims for compensation may include; Slip and Fall at Work, Slip and Fall in Grocery Store, Slip and Fall on Ice, Walmart Slip and Fall.</p>
+          <p><strong>To learn more, request funding or call <a href="tel:+18778725246">(877) 872-5246</a>.</strong></p>
+          <div><a class="usc-btn usc-btn--compact" href="https://usclaims.com/how-to-apply/">Request Funding</a></div>
+        </div>
+      </div>
+      <div class="usc-case" data-usc-more>
+        <h3 class="usc-case__name"><button type="button" id="usc-case-b20" aria-expanded="false" aria-controls="usc-case-p20">Product Liability</button></h3>
+        <div class="usc-case__panel" id="usc-case-p20" role="region" aria-labelledby="usc-case-b20" hidden>
+          <p>Some of the common types of Slip and Fall cases which result in claims for compensation may include; Car, Truck, or Boat Defects, Manufacturing Defects, E-Cigarettes, Outdoor machinery, Power Tools / Ladders, Harmful Pharmaceutical Drugs, Defective Medical Equipment, Household Appliances, Electrical Products, Chemicals, Paints and Solutions, Children's Toys, Digital Products, Laptops, Phones, Recreational and Sport Prodducts, Baby Products , Eye Glasses and Eye Products.</p>
+          <p><strong>To learn more, request funding or call <a href="tel:+18778725246">(877) 872-5246</a>.</strong></p>
+          <div><a class="usc-btn usc-btn--compact" href="https://usclaims.com/how-to-apply/">Request Funding</a></div>
+        </div>
+      </div>
+      <div class="usc-case" data-usc-more>
+        <h3 class="usc-case__name"><button type="button" id="usc-case-b21" aria-expanded="false" aria-controls="usc-case-p21">Recreational Accidents</button></h3>
+        <div class="usc-case__panel" id="usc-case-p21" role="region" aria-labelledby="usc-case-b21" hidden>
+          <p>Some of the common types of Recreation Accident cases which result in claims for compensation may include; RV Accidents, Golf Cart Accidents, Trampoline Park Injuries, Pool Accidents, Boating,Rafting, Sailing and Jet Ski Accidents, Scuba Diving and Snorkling Accidents, Youth Sports Accidents, Organized Sport Injuries, Dirt Bike Accidents, Mountain Bike Accidents, Cross Bow and Hunting Equipment, Skateboards, Scooters, and Hoover Boards, Snowboarding and Snow Sport Equipment, Obstacle Course Events, Kids and Youth Playcenters, Gym Injuries.</p>
+          <p><strong>To learn more, request funding or call <a href="tel:+18778725246">(877) 872-5246</a>.</strong></p>
+          <div><a class="usc-btn usc-btn--compact" href="https://usclaims.com/how-to-apply/">Request Funding</a></div>
+        </div>
+      </div>
+      <div class="usc-case" data-usc-more>
+        <h3 class="usc-case__name"><button type="button" id="usc-case-b22" aria-expanded="false" aria-controls="usc-case-p22">Spinal Cord Injury</button></h3>
+        <div class="usc-case__panel" id="usc-case-p22" role="region" aria-labelledby="usc-case-b22" hidden>
+          <p>Some of the common types of Recreation AccidentSpinal Cord Injury cases which result in claims for compensation may include; Bulging Disc in Back, Herniated Disc in Back, Fractured Vertebrae, Thoracic spine injury, Cervical spine injury, Lumbar spine injury.</p>
+          <p><strong>To learn more, request funding or call <a href="tel:+18778725246">(877) 872-5246</a>.</strong></p>
+          <div><a class="usc-btn usc-btn--compact" href="https://usclaims.com/how-to-apply/">Request Funding</a></div>
+        </div>
+      </div>
+      <div class="usc-case" data-usc-more>
+        <h3 class="usc-case__name"><button type="button" id="usc-case-b23" aria-expanded="false" aria-controls="usc-case-p23">State &amp; Federal Civil Rights</button></h3>
+        <div class="usc-case__panel" id="usc-case-p23" role="region" aria-labelledby="usc-case-b23" hidden>
+          <p>Some of the common types of State and Federal Civil Rights cases which result in claims for compensation may include; Wrongful Conviction, Police Misconduct Lawsuit, False Arrest; Fair Housing Lawsuit; Employment Discrimination; Housing Discrimination; Government Discrimination.</p>
+          <p><strong>To learn more, request funding or call <a href="tel:+18778725246">(877) 872-5246</a>.</strong></p>
+          <div><a class="usc-btn usc-btn--compact" href="https://usclaims.com/how-to-apply/">Request Funding</a></div>
+        </div>
+      </div>
+      <div class="usc-case" data-usc-more>
+        <h3 class="usc-case__name"><button type="button" id="usc-case-b24" aria-expanded="false" aria-controls="usc-case-p24">Mass Transit Accidents</button></h3>
+        <div class="usc-case__panel" id="usc-case-p24" role="region" aria-labelledby="usc-case-b24" hidden>
+          <p>Some of the common types of Mass Transit Accident cases which result in claims for compensation may include; Uber Accident, Lyft Accident, Railroad Accident, Subway Accident, Taxi Accident, Public Bus Accidents, School Bus Accidents, Monorail &amp; Tram Accidents, Ferry Accidents, Improperly Maintained Terminals or Platforms.</p>
+          <p><strong>To learn more, request funding or call <a href="tel:+18778725246">(877) 872-5246</a>.</strong></p>
+          <div><a class="usc-btn usc-btn--compact" href="https://usclaims.com/how-to-apply/">Request Funding</a></div>
+        </div>
+      </div>
+      <div class="usc-case" data-usc-more>
+        <h3 class="usc-case__name"><button type="button" id="usc-case-b25" aria-expanded="false" aria-controls="usc-case-p25">Traumatic Brain Injury</button></h3>
+        <div class="usc-case__panel" id="usc-case-p25" role="region" aria-labelledby="usc-case-b25" hidden>
+          <p>Some of the common types of Traumatic Brain Injury cases which result in claims for compensation may include; Diffuse Axonal Brain Injury, Anoxic Brain Injury, Coup Contrecoup Injury, Concussion, Contusion (bleeding in the brain), Penetrating Brain Injury, Hypoxic Brain Injury, Frontal Lobe Brain Injury.</p>
+          <p><strong>To learn more, request funding or call <a href="tel:+18778725246">(877) 872-5246</a>.</strong></p>
+          <div><a class="usc-btn usc-btn--compact" href="https://usclaims.com/how-to-apply/">Request Funding</a></div>
+        </div>
+      </div>
+      <div class="usc-case" data-usc-more>
+        <h3 class="usc-case__name"><button type="button" id="usc-case-b26" aria-expanded="false" aria-controls="usc-case-p26">Truck Accidents</button></h3>
+        <div class="usc-case__panel" id="usc-case-p26" role="region" aria-labelledby="usc-case-b26" hidden>
+          <p>Some of the common types of Truck Accident cases which result in claims for compensation may include; Semi Truck Accident, 18 Wheeler Accident, Jacknife Accident, Truck Rollover Accident, Tractor Trailer Accident.</p>
+          <p><strong>To learn more, request funding or call <a href="tel:+18778725246">(877) 872-5246</a>.</strong></p>
+          <div><a class="usc-btn usc-btn--compact" href="https://usclaims.com/how-to-apply/">Request Funding</a></div>
+        </div>
+      </div>
+      <div class="usc-case" data-usc-more>
+        <h3 class="usc-case__name"><button type="button" id="usc-case-b27" aria-expanded="false" aria-controls="usc-case-p27">Whistleblowing / Qui Tam</button></h3>
+        <div class="usc-case__panel" id="usc-case-p27" role="region" aria-labelledby="usc-case-b27" hidden>
+          <p>Some of the common types of Whistle Blowing / Qui Tam cases which result in claims for compensation may include; Prescription Fraud, Medicare Fraud, Healthcare Fraud, Medicaid Fraud, IRS Tax Fraud, Defense Contractor Fraud, Securities and Commodities Fraud, Education Services Fraud, Financial Sercices and Products Fraud.</p>
+          <p><strong>To learn more, request funding or call <a href="tel:+18778725246">(877) 872-5246</a>.</strong></p>
+          <div><a class="usc-btn usc-btn--compact" href="https://usclaims.com/how-to-apply/">Request Funding</a></div>
+        </div>
+      </div>
+      <div class="usc-case" data-usc-more>
+        <h3 class="usc-case__name"><button type="button" id="usc-case-b28" aria-expanded="false" aria-controls="usc-case-p28">Workplace Accidents</button></h3>
+        <div class="usc-case__panel" id="usc-case-p28" role="region" aria-labelledby="usc-case-b28" hidden>
+          <p>Some of the common types of Worplace Accident cases which result in claims for compensation may include; Back or Head Injury at Work, Electrical Accidents at Work, Fall Injuries at Work, Hernia Injury at Work, Spinal Cord Injury at Work, Broken Bones and Fractures at Work, Lost Limbs or Amputation at Work, Repetitive Stress Injury at Work.</p>
+          <p><strong>To learn more, request funding or call <a href="tel:+18778725246">(877) 872-5246</a>.</strong></p>
+          <div><a class="usc-btn usc-btn--compact" href="https://usclaims.com/how-to-apply/">Request Funding</a></div>
+        </div>
+      </div>
+      <div class="usc-case" data-usc-more>
+        <h3 class="usc-case__name"><button type="button" id="usc-case-b29" aria-expanded="false" aria-controls="usc-case-p29">Wrongful Death</button></h3>
+        <div class="usc-case__panel" id="usc-case-p29" role="region" aria-labelledby="usc-case-b29" hidden>
+          <p>Some of the common types of Wrongful Death cases which result in claims for compensation may include; Wrongful Death Car Accident, Wrongful Death Medical Malpractice, Wrongful Death against Hospital.</p>
+          <p><strong>To learn more, request funding or call <a href="tel:+18778725246">(877) 872-5246</a>.</strong></p>
+          <div><a class="usc-btn usc-btn--compact" href="https://usclaims.com/how-to-apply/">Request Funding</a></div>
+        </div>
       </div>
     </div>
+    <button type="button" class="usc-cases__more usc-btn usc-btn--outline" aria-expanded="false" data-usc-cases-more>See More Cases</button>
   </div>
 </section>
 
@@ -342,7 +640,11 @@
       <h2 id="states-title" class="usc-h2">Pre-settlement funding, state by state.</h2>
       <p>USClaims is proud to offer pre-settlement funding in most states. Due to local state laws and regulations, we do not provide pre-settlement funding in Montana, Arkansas, Kentucky, Washington D.C., West Virginia, and Maryland.</p>
       <p class="usc-states__note">Some restrictions may apply in other states. Call for details.</p>
-      <div><a class="usc-btn usc-btn--outline" href="#" data-link-todo="states-index">Select State</a></div>
+      <div class="usc-states__desk"><a class="usc-btn usc-btn--outline" href="#" data-link-todo="states-index">Select State</a></div>
+      <div class="usc-states__select" hidden data-usc-state-select-wrap>
+        <label for="usc-state-select" class="sr-only">Select Your State</label>
+        <select id="usc-state-select" data-usc-state-select><option value="" selected disabled>Select Your State</option></select>
+      </div>
     </div>
     <div class="usc-states__map">
 <!-- build:map -->
@@ -553,5 +855,6 @@
 <script src="js/usc-testimonials.js" defer></script>
 <script src="js/usc-calc-core.js" defer></script>
 <script src="js/usc-calc.js" defer></script>
+<script src="js/usc-live-ui.js" defer></script>
 </body>
 </html>

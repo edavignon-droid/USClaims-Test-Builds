@@ -20,7 +20,7 @@
   --usc-success-tint:#E6F3E3;
   --usc-success-ink:#1F5A16;
   --usc-black:#111111;
-  /* Brand fonts are Adobe Fonts (Adobe Caslon Pro, Futura PT). The kit must be loaded by the site.
+  /* Brand fonts are Adobe Fonts (kits cis6iuz + yvu7nno, as on usclaims.com) (Adobe Caslon Pro, Futura PT). The kit must be loaded by the site.
      No stand-in web fonts ship here; system fallbacks render until the kit is present. */
   --usc-font-head:'adobe-caslon-pro','Adobe Caslon Pro',Georgia,'Times New Roman',serif;
   --usc-font-body:'futura-pt','Futura PT',Futura,'Trebuchet MS',Arial,sans-serif;
@@ -65,16 +65,7 @@ a:hover{color:var(--usc-blue)}
 .usc-btn--outline:hover{background:var(--usc-navy);color:#fff}
 .usc-link{color:var(--usc-blue);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 
-/* ---------- 1. Header ---------- */
-.usc-header{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;padding:18px var(--usc-pad-x);background:#fff;border-bottom:1px solid var(--usc-gray)}
-.usc-logo{font-weight:700;font-size:26px;letter-spacing:.02em;color:var(--usc-navy);line-height:1;text-decoration:none}
-.usc-logo img{display:block;height:54px;width:auto;max-width:280px}
-.usc-nav{display:flex;flex-wrap:wrap;gap:8px 32px;font-size:15px}
-.usc-nav a{color:var(--usc-text);text-decoration:none}
-.usc-nav a:hover{color:var(--usc-blue)}
-.usc-header__actions{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
-.usc-header__call{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--usc-green);font-weight:600;line-height:1.3}
-.usc-header__call a{color:var(--usc-green);text-decoration:none;font-size:15px}
+/* ---------- 1. Header: see "Live-match" block at the end of this file ---------- */
 
 /* ---------- 2. Hero ---------- */
 .usc-hero{padding:72px var(--usc-pad-x) 64px}
@@ -266,7 +257,6 @@ html[data-usc-bundle="control"] [data-usc-test-section]{display:none!important}
   .usc-h2{font-size:36px}
 }
 @media (max-width:768px){
-  .usc-logo img{height:46px}
   :root{--usc-pad-x:20px;--usc-pad-y:56px}
   .usc-h2{font-size:30px}
   .usc-hero{padding-top:40px;padding-bottom:56px}
@@ -281,15 +271,10 @@ html[data-usc-bundle="control"] [data-usc-test-section]{display:none!important}
   .usc-qualify__req:last-child{border-bottom:0}
   .usc-reviews__panel{padding:28px 22px;border-radius:16px;grid-template-columns:1fr;gap:20px}
   .usc-band{padding:24px 22px}
-  .usc-nav{order:3;width:100%;gap:6px 20px}
   .usc-faq__grid{gap:32px}
 }
 @media (max-width:420px){
   .usc-hero h1{font-size:28px}
-  .usc-header__call{display:none}
-  .usc-logo img{height:36px}
-  .usc-header{column-gap:12px}
-  .usc-header .usc-btn--compact{padding:0 18px;font-size:15px}
   .usc-btn{padding:0 24px}
 }
 
@@ -350,22 +335,204 @@ html[data-usc-bundle="control"] [data-usc-test-section]{display:none!important}
 }
 @media (max-width:420px){.usc-calc-grid{grid-template-columns:minmax(0,1fr)}}
 
-/* ---------- Mobile hero: image first, full width and uncropped; left-aligned copy; inline checks
-   (same treatment as the live-match build, 2026-12-08) ---------- */
-.usc-hero h1{text-wrap:balance}
+
+/* =====================================================================
+   Live-match overrides (usclaims.com, 2026-12-08): font weights, header, mobile layout.
+   ===================================================================== */
+:root{--usc-live-navy:#182b57;--usc-live-slate:#4d789d;--usc-header-h:88px}
+
+/* Typography: live sets Adobe Caslon Pro at regular (400) for every heading; Futura PT body at 400,
+   with 500 for buttons and emphasis. */
+h1,h2,h3,h4,.usc-h2,.usc-hero h1,.usc-card h3,.usc-step h3,.usc-qualify__req h3,.usc-band h3,
+.usc-help-box h3,.usc-cases__detail h3,.usc-reviews__title,.usc-answer .usc-answer__big{font-weight:400}
+.usc-h2{letter-spacing:-.01em}
+/* Headline on 3 lines on desktop: the dark line ("100% Risk-Free Pre-Settlement Funding") is about
+   16.3em wide in Adobe Caslon Pro, so the size tracks the copy column width (container query units)
+   and that line fits on one row; the light line balances over two. Narrow columns fall back to 4 balanced lines. */
+.usc-hero__grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.usc-hero__copy{container-type:inline-size}
+.usc-hero h1{font-size:40px;font-size:clamp(32px,calc(100cqi / 16.8),48px);line-height:1.15;letter-spacing:-.01em}
+.usc-h1-light{display:block;color:var(--usc-live-slate);text-wrap:balance}
+.usc-h1-dark{display:block;color:var(--usc-live-navy);text-wrap:balance}
+.usc-hero__intro{font-weight:500}
+.usc-checks{font-weight:500}
+.usc-btn,.usc-link,.usc-tag,.usc-accordion summary,.usc-calc-disclosure summary{font-weight:500}
+.usc-answer h3{font-weight:500}
+.usc-vs__table tbody th,.usc-reviews__stat,.usc-review__by strong,.usc-num,.usc-footer__title{font-weight:500}
+.usc-accordion summary{font-family:var(--usc-font-head);font-weight:400;font-size:20px}
+.usc-calc-field label,.usc-calc-table tbody th,.usc-calc-table thead th{font-weight:500}
+
+/* ---------- Header ---------- */
+.usc-header{position:sticky;top:0;z-index:1000;background:#fff;transition:transform .3s ease,box-shadow .3s ease}
+.usc-header.is-scrolled{box-shadow:0 2px 12px rgba(24,43,87,.12)}
+.usc-header.is-hidden{transform:translateY(-100%)}
+.usc-header__bar{max-width:1320px;margin:0 auto;min-height:var(--usc-header-h);padding:12px var(--usc-pad-x);display:flex;align-items:center;gap:24px}
+.usc-logo{flex:none;display:block;line-height:0}
+.usc-logo img{display:block;height:54px;width:auto;max-width:280px}
+.usc-menu{flex:1;display:flex;justify-content:center}
+.usc-menu__list{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:4px 30px}
+.usc-menu__item{position:relative;display:flex;align-items:center}
+.usc-menu__item--mobile{display:none}
+.usc-menu__link{font-family:var(--usc-font-head);font-weight:400;font-size:18px;line-height:1.2;color:var(--usc-live-navy);text-decoration:none;padding:10px 0}
+.usc-menu__link:hover,.usc-menu__item:focus-within>.usc-menu__link{color:var(--usc-live-slate)}
+.usc-menu__toggle{background:none;border:0;padding:6px 2px 6px 6px;margin:0;color:var(--usc-live-navy);cursor:pointer;line-height:0}
+.usc-caret{transition:transform .2s}
+.usc-menu__toggle[aria-expanded="true"] .usc-caret{transform:rotate(180deg)}
+.usc-menu__sub{list-style:none;margin:0;padding:12px 0;position:absolute;top:100%;left:-18px;min-width:280px;background:#fff;border-top:3px solid var(--usc-live-navy);box-shadow:0 12px 28px rgba(24,43,87,.18);border-radius:0 0 6px 6px;display:none}
+.usc-menu__item--mega .usc-menu__sub{left:0;width:min(940px,calc(100vw - 48px));columns:3;column-gap:24px;padding:20px 24px}
+.usc-menu__sub li{break-inside:avoid}
+.usc-menu__sub a{display:block;padding:7px 20px;font-family:var(--usc-font-head);font-size:16px;line-height:1.3;color:var(--usc-live-navy);text-decoration:none}
+.usc-menu__item--mega .usc-menu__sub a{padding:6px 4px}
+.usc-menu__sub a:hover{color:var(--usc-live-slate);background:var(--usc-light)}
+.usc-menu__toggle[aria-expanded="true"]+.usc-menu__sub{display:block}
+@media (hover:hover) and (min-width:768px){
+  .usc-menu__item--has-sub:hover>.usc-menu__sub{display:block}
+  .usc-menu__item--has-sub:hover .usc-caret{transform:rotate(180deg)}
+}
+.usc-header__actions{flex:none;display:flex;align-items:center;gap:12px}
+.usc-hbtn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-height:52px;padding:6px 22px;border-radius:4px;font-family:var(--usc-font-body);font-weight:500;font-size:17px;line-height:1.15;text-decoration:none;transition:background .15s,color .15s,border-color .15s}
+.usc-hbtn small{font-size:12px;font-weight:400;letter-spacing:.02em}
+.usc-hbtn--outline{border:2px solid var(--usc-live-navy);color:var(--usc-live-navy);background:#fff}
+.usc-hbtn--outline:hover{background:var(--usc-live-navy);color:#fff}
+.usc-hbtn--solid{background:var(--usc-green);color:#fff;border:2px solid var(--usc-green)}
+.usc-hbtn--solid:hover{background:var(--usc-green-hover);border-color:var(--usc-green-hover);color:#fff}
+.usc-hbtn--call{display:none;flex-direction:row;gap:8px;min-height:44px;padding:0 14px;background:var(--usc-live-navy);color:#fff;font-size:15px;border-radius:4px}
+.usc-hbtn--call:hover{color:#fff;background:var(--usc-live-slate)}
+.usc-burger{display:none;width:44px;height:44px;padding:0;border:0;background:none;color:var(--usc-live-navy);cursor:pointer;position:relative}
+.usc-burger__bars,.usc-burger__bars::before,.usc-burger__bars::after{position:absolute;left:10px;width:24px;height:2px;background:currentColor;transition:transform .2s,opacity .2s}
+.usc-burger__bars{top:21px}
+.usc-burger__bars::before,.usc-burger__bars::after{content:"";left:0}
+.usc-burger__bars::before{top:-7px}.usc-burger__bars::after{top:7px}
+.usc-burger[aria-expanded="true"] .usc-burger__bars{background:transparent}
+.usc-burger[aria-expanded="true"] .usc-burger__bars::before{transform:translateY(7px) rotate(45deg)}
+.usc-burger[aria-expanded="true"] .usc-burger__bars::after{transform:translateY(-7px) rotate(-45deg)}
+
+@media (max-width:1180px){
+  .usc-menu__list{gap:4px 18px}
+  .usc-menu__link{font-size:16px}
+  .usc-logo img{height:46px}
+  .usc-hbtn{padding:6px 16px;font-size:16px}
+}
+@media (max-width:1024px) and (min-width:768px){
+  .usc-header__bar{flex-wrap:wrap;row-gap:4px}
+  .usc-menu{order:3;flex-basis:100%;justify-content:flex-start}
+  .usc-header__actions{margin-left:auto}
+}
+
+/* ---------- Cases We Fund: desktop list + detail ---------- */
+.usc-cases .usc-wrap{max-width:1100px}
+.usc-cases__list{position:relative;width:100%;display:grid;grid-template-columns:minmax(240px,320px) minmax(0,1fr);column-gap:56px;row-gap:0;gap:0 56px;border-left:0;padding:0;font-size:inherit;color:inherit}
+.usc-case{display:contents}
+.usc-case__name{grid-column:1;margin:0;font-family:var(--usc-font-body);font-size:17px;font-weight:400}
+.usc-case__name button{display:block;width:100%;text-align:left;background:none;border:0;border-left:4px solid var(--usc-border);padding:7px 0 7px 18px;font:inherit;color:var(--usc-muted);cursor:pointer}
+.usc-case__name button:hover{color:var(--usc-live-navy)}
+.usc-case.is-open .usc-case__name button{color:var(--usc-live-navy);font-weight:500;border-left-color:var(--usc-live-navy)}
+.usc-case__panel{grid-column:2;grid-row:1 / span 30;align-self:start;position:sticky;top:calc(var(--usc-header-h) + 24px);display:flex;flex-direction:column;gap:14px}
+.usc-case__panel[hidden]{display:none}
+.usc-case__panel p{margin:0;font-size:17px}
+.usc-case__panel a[href^="tel:"]{color:var(--usc-blue)}
+.usc-case[data-usc-more]:not(.is-open) .usc-case__name{display:none}
+.usc-cases__list.is-expanded .usc-case[data-usc-more] .usc-case__name{display:block}
+.usc-cases__more{align-self:center}
+
+/* ---------- States: select on mobile ---------- */
+.usc-states__select select{width:100%;min-height:52px;padding:0 44px 0 16px;border:1px solid var(--usc-live-navy);border-radius:4px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 10 10'%3E%3Cpath d='M1 3l4 4 4-4' fill='none' stroke='%23182b57' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 16px center;appearance:none;-webkit-appearance:none;font:500 17px var(--usc-font-body);color:var(--usc-live-navy)}
+@media (min-width:768px){.usc-states__select{display:none}}
+
+/* ---------- Mobile (live breakpoint: 767px) ---------- */
 @media (max-width:767px){
+  :root{--usc-header-h:68px;--usc-pad-x:20px;--usc-pad-y:48px}
+  html{scroll-padding-top:var(--usc-header-h)}
+  .usc-header__bar{min-height:var(--usc-header-h);padding:10px 12px 10px 16px;gap:8px;flex-wrap:wrap}
+  .usc-logo img{height:30px;max-width:140px}
+  .usc-hbtn--call{font-size:14px;padding:0 10px;gap:6px;min-height:42px;white-space:nowrap}
+  .usc-burger{margin-right:-6px}
+  .usc-header__actions{margin-left:auto;gap:6px}
+  .usc-hbtn--outline,.usc-hbtn--solid{display:none}
+  .usc-hbtn--call{display:inline-flex}
+  .usc-burger{display:block}
+  .usc-menu{order:3;flex-basis:100%;display:none;justify-content:stretch;max-height:calc(100vh - var(--usc-header-h));overflow-y:auto;border-top:1px solid var(--usc-gray);margin:0 -16px;padding:0 16px 16px}
+  .usc-header.is-menu-open .usc-menu{display:block}
+  .usc-menu__list{flex-direction:column;align-items:stretch;gap:0}
+  .usc-menu__item{flex-wrap:wrap;justify-content:space-between;border-bottom:1px solid var(--usc-gray)}
+  .usc-menu__item--mobile{display:flex}
+  .usc-menu__link{flex:1;padding:14px 0;font-size:19px}
+  .usc-menu__small{font-size:14px;color:var(--usc-muted)}
+  .usc-menu__toggle{padding:14px 6px}
+  .usc-menu__sub,.usc-menu__item--mega .usc-menu__sub{position:static;flex-basis:100%;width:auto;min-width:0;columns:1;box-shadow:none;border-top:0;border-radius:0;padding:0 0 10px 12px}
+  .usc-menu__sub a,.usc-menu__item--mega .usc-menu__sub a{padding:8px 0;font-size:16px}
+
+  /* Sections stack in one centered column, as on live. */
+  .usc-h2{font-size:30px;line-height:1.2;text-align:center}
+  .usc-hero{padding-top:20px;padding-bottom:48px}
+  .usc-hero__grid{grid-template-columns:1fr;gap:44px}
+  .usc-hero__media{order:-1}
+  .usc-hero__copy{align-items:center;text-align:center}
+  .usc-hero h1{font-size:32px}
+  .usc-checks{align-items:flex-start;text-align:left;margin-inline:auto}
+  .usc-hero__cta{width:100%}
+  .usc-hero__cta .usc-btn{width:100%}
+  .usc-hero__media{max-width:360px}
+  .usc-hero__badge{width:140px;left:-8px;bottom:-20px}
+  .usc-card,.usc-step{align-items:center;text-align:center}
+  .usc-card h3,.usc-step h3{font-size:22px}
+  .usc-how .usc-btn,.usc-closing .usc-btn,.usc-actions .usc-btn,.usc-band__actions .usc-btn{width:100%}
+  .usc-actions{flex-direction:column}
+  .usc-band{text-align:center;justify-content:center}
+  .usc-band__actions{flex-direction:column;width:100%}
+  .usc-vs__head,.usc-qualify__head{text-align:center}
+  .usc-states__copy{text-align:center;align-items:center}
+  .usc-states__desk,.usc-states__map{display:none}
+  .usc-states__select{width:100%}
+  .usc-faq__intro{text-align:center}
+  .usc-footer__cols{grid-template-columns:1fr 1fr;text-align:left}
+
+  /* Cases: accordion, first seven visible, "See More Cases" */
+  .usc-cases__list{display:block;background:#fff;border-radius:8px;overflow:hidden}
+  .usc-case{display:block;border-bottom:1px solid var(--usc-gray)}
+  .usc-case[data-usc-more]{display:none}
+  .usc-cases__list.is-expanded .usc-case[data-usc-more]{display:block}
+  .usc-case__name{font-family:var(--usc-font-head);font-size:19px}
+  .usc-case__name button{border-left:0;padding:16px 48px 16px 18px;color:var(--usc-live-navy);position:relative}
+  .usc-case.is-open .usc-case__name button{font-weight:400;border-left:0}
+  .usc-case__name button::after{content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);font:400 26px/1 var(--usc-font-body);color:var(--usc-live-slate)}
+  .usc-case.is-open .usc-case__name button::after{content:"\2212"}
+  .usc-case__panel{position:static;padding:0 18px 20px}
+  .usc-case__panel p{font-size:16px}
+  .usc-case__panel .usc-btn{width:100%}
+}
+
+/* ---------- Mobile hero + header, matched to the live mobile homepage (2026-12-08) ---------- */
+.usc-hbtn--text{display:none}
+@media (max-width:767px){
+  :root{--usc-header-h:132px}
+  .usc-header__bar{position:relative;justify-content:center;padding:14px 16px 12px;row-gap:12px}
+  .usc-logo{margin:0 auto}
+  .usc-logo img{height:46px;max-width:200px}
+  .usc-header__actions{flex-basis:100%;justify-content:center;margin:0}
+  .usc-hbtn--call{display:none}
+  .usc-hbtn--text{display:inline-flex;min-height:46px;padding:4px 22px;border:2px solid var(--usc-green);border-radius:0;background:#fff;color:var(--usc-green);font-size:16px;font-weight:500;letter-spacing:.04em}
+  .usc-hbtn--text small{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:400}
+  .usc-hbtn--text:hover{background:var(--usc-green);color:#fff}
+  .usc-burger{position:absolute;top:16px;right:8px;margin:0;width:40px;height:40px}
+  .usc-burger__bars{left:10px;width:20px;top:19px}
+  .usc-burger__bars::before{top:-6px}.usc-burger__bars::after{top:6px}
+  .usc-burger[aria-expanded="true"] .usc-burger__bars::before{transform:translateY(6px) rotate(45deg)}
+  .usc-burger[aria-expanded="true"] .usc-burger__bars::after{transform:translateY(-6px) rotate(-45deg)}
+  .usc-menu{margin-top:4px}
+
   .usc-hero{padding:0 0 40px}
   .usc-hero__grid{gap:18px}
-  .usc-hero__media{order:-1;max-width:none;width:100%;justify-self:stretch}
+  .usc-hero__media{order:-1;max-width:none;width:100%}
   .usc-hero__photo{border-radius:0;aspect-ratio:auto;height:auto;min-height:0;object-fit:contain}
   .usc-hero__badge{display:none}
-  .usc-hero__copy{padding:0 20px;gap:16px}
-  .usc-hero h1{font-size:30px;line-height:1.25;text-wrap:pretty}
+  .usc-hero__copy{padding:0 16px;align-items:flex-start;text-align:left;gap:16px}
+  .usc-hero h1{font-size:31px;line-height:1.25;text-wrap:pretty}
+  .usc-h1-light,.usc-h1-dark{display:inline;text-wrap:wrap}
   .usc-hero__intro{font-size:17px;line-height:1.55}
   .usc-hero__body{font-size:16px;line-height:1.55}
-  .usc-checks{flex-direction:row;flex-wrap:wrap;gap:4px 12px;margin:0;font-size:15px}
+  .usc-checks{flex-direction:row;flex-wrap:wrap;gap:4px 12px;margin:0;font-size:15px;align-items:center}
   .usc-checks li{gap:4px}
   .usc-checks svg{width:15px;height:15px}
-  .usc-hero__cta{margin-top:4px;width:100%}
-  .usc-hero__cta .usc-btn{width:100%}
+  .usc-hero__cta{margin-top:4px}
 }
