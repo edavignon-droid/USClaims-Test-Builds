@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-Settlement Funding FAQs | USClaims</title>
+<style>
+/* USClaims homepage FAQ section. Self-contained and scoped to .usc-faq.
+   Tokens come from the USClaims Design System canvas (inferred brand values; swap here if exact hexes differ). */
+.usc-faq{
+  --usc-navy:#0A2342; --usc-blue:#1558B0; --usc-blue-hover:#0F4590; --usc-blue-100:#DCE8F8; --usc-blue-50:#F3F7FD;
+  --usc-ink:#1B2430; --usc-body:#454545; --usc-muted:#5B6575; --usc-border:#D5DCE6;
+  --usc-head:'Montserrat','Segoe UI',system-ui,-apple-system,Arial,sans-serif;
+  --usc-text:'Open Sans','Segoe UI',system-ui,-apple-system,Arial,sans-serif;
+  box-sizing:border-box; background:#fff; color:var(--usc-body);
+  font-family:var(--usc-text); font-size:16px; line-height:1.6; padding:96px 24px;
+}
+.usc-faq *,.usc-faq *::before,.usc-faq *::after{box-sizing:inherit}
+.usc-faq__inner{max-width:1200px; margin:0 auto; display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:64px; align-items:start}
+
+/* Left: heading + help card */
+.usc-faq__intro{display:flex; flex-direction:column; gap:20px}
+.usc-faq__eyebrow{margin:0; font-family:var(--usc-head); font-weight:700; font-size:14px; letter-spacing:.12em; text-transform:uppercase; color:var(--usc-blue)}
+.usc-faq__title{margin:0; font-family:var(--usc-head); font-weight:800; font-size:40px; line-height:1.2; color:var(--usc-navy)}
+.usc-faq__lead{margin:0; font-size:18px; line-height:1.7}
+.usc-faq__help{margin-top:8px; background:var(--usc-blue-50); border:1px solid var(--usc-border); border-radius:8px; padding:24px; display:flex; flex-direction:column; gap:8px}
+.usc-faq__help h3{margin:0; font-family:var(--usc-head); font-weight:700; font-size:20px; line-height:1.3; color:var(--usc-navy)}
+.usc-faq__help p{margin:0; font-size:15px}
+.usc-faq__btn{align-self:flex-start; display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 28px; margin-top:6px; border:2px solid var(--usc-blue); border-radius:4px; background:var(--usc-blue); color:#fff; font-family:var(--usc-head); font-weight:700; font-size:16px; text-decoration:none}
+.usc-faq__btn:hover{background:var(--usc-blue-hover); border-color:var(--usc-blue-hover)}
+.usc-faq__call{font-size:15px}
+.usc-faq__call a{color:var(--usc-blue); font-weight:700; text-decoration:underline; text-underline-offset:3px}
+
+/* Right: accordion (native details/summary: keyboard accessible, answers stay in the DOM for search engines) */
+.usc-faq__list{display:flex; flex-direction:column; border:1px solid var(--usc-border); border-radius:8px; overflow:hidden}
+.usc-faq__item{border-bottom:1px solid var(--usc-border); background:#fff}
+.usc-faq__item:last-child{border-bottom:0}
+.usc-faq__item summary{list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:64px; padding:16px 24px; font-family:var(--usc-head); font-weight:700; font-size:18px; line-height:1.35; color:var(--usc-navy)}
+.usc-faq__item summary::-webkit-details-marker{display:none}
+.usc-faq__item summary:hover{background:var(--usc-blue-50)}
+.usc-faq__item summary:focus-visible{outline:3px solid #F2A900; outline-offset:-3px}
+.usc-faq__icon{flex:none; width:32px; height:32px; border-radius:999px; background:var(--usc-blue-100); display:flex; align-items:center; justify-content:center}
+.usc-faq__icon svg{width:16px; height:16px; stroke:var(--usc-blue); fill:none; stroke-width:2.5; stroke-linecap:round; transition:transform .2s ease}
+.usc-faq__item[open] .usc-faq__icon svg{transform:rotate(45deg)}
+.usc-faq__item[open] summary{background:var(--usc-blue-50)}
+.usc-faq__answer{padding:4px 24px 24px; background:var(--usc-blue-50)}
+.usc-faq__answer p{margin:0; max-width:62ch; font-size:16px; line-height:1.7}
+.usc-faq__answer p + p{margin-top:10px}
+.usc-faq__answer a{color:var(--usc-blue); font-weight:600; text-decoration:underline; text-underline-offset:3px}
+.usc-faq__answer a:hover{color:var(--usc-blue-hover)}
+.usc-faq a:focus-visible{outline:3px solid #F2A900; outline-offset:3px; border-radius:4px}
+
+.usc-faq__note{grid-column:1 / -1; margin:0; max-width:900px; font-size:12px; line-height:1.6; color:var(--usc-muted)}
+
+@media (max-width:960px){
+  .usc-faq__inner{grid-template-columns:1fr; gap:40px}
+}
+@media (max-width:620px){
+  .usc-faq{padding:64px 16px}
+  .usc-faq__title{font-size:32px}
+  .usc-faq__item summary{padding:14px 16px; font-size:17px}
+  .usc-faq__answer{padding:2px 16px 20px}
+  .usc-faq__btn{align-self:stretch}
+}
+@media (prefers-reduced-motion:reduce){ .usc-faq__icon svg{transition:none} }
+</style>
+</head>
+<body style="margin:0">
+
+<section class="usc-faq" id="faq" aria-labelledby="usc-faq-title" data-usc-test-section="faq">
+  <div class="usc-faq__inner">
+
+    <div class="usc-faq__intro">
+      <p class="usc-faq__eyebrow">FAQs</p>
+      <h2 class="usc-faq__title" id="usc-faq-title">Pre-Settlement Funding: Your Questions, Answered</h2>
+      <p class="usc-faq__lead">Straight answers to the questions we hear most from plaintiffs and their attorneys.</p>
+      <div class="usc-faq__help">
+        <h3>Still have questions?</h3>
+        <p>A dedicated representative can walk you through your options. There is no cost to ask.</p>
+        <a class="usc-faq__btn" href="https://usclaims.com/how-to-apply/" data-usc-section="faq" data-usc-cta="primary">Get Started</a>
+        <div class="usc-faq__call">Or call toll-free <a href="tel:+18778725246" data-usc-section="faq" data-usc-cta="phone">(877) 872-5246</a></div>
+      </div>
+    </div>
+
+    <div class="usc-faq__list">
+
+      <details class="usc-faq__item" open>
+        <summary>What is pre-settlement funding?<span class="usc-faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <div class="usc-faq__answer">
+          <p>Pre-settlement funding is a cash advance on your expected case proceeds. USClaims purchases a portion of the anticipated settlement or judgment, so you can cover rent, bills and everyday expenses while your attorney works toward the full value of your case.</p>
+        </div>
+      </details>
+
+      <details class="usc-faq__item">
+        <summary>Do I need an attorney?<span class="usc-faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <div class="usc-faq__answer">
+          <p>Yes. You need an attorney representing you in your lawsuit. We work with your attorney to evaluate your case, which means your attorney’s consent is required to apply for funding. <a href="#do-i-qualify">See who qualifies</a>.</p>
+        </div>
+      </details>
+
+      <details class="usc-faq__item">
+        <summary>Is pre-settlement funding a loan?<span class="usc-faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <div class="usc-faq__answer">
+          <p>No. Your advance is not debt, and you only repay it if your case is successfully settled. <a href="#lawsuit-loan-vs-pre-settlement-funding">See how it compares with a lawsuit loan</a>.</p>
+        </div>
+      </details>
+
+      <details class="usc-faq__item">
+        <summary>How quickly can I receive funding?<span class="usc-faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <div class="usc-faq__answer">
+          <p>You can request funding in about 3 minutes and get your approval in 24 hours.* Once we receive your fully-executed contract, we typically advance your funds within 24 business-day hours.*</p>
+        </div>
+      </details>
+
+      <details class="usc-faq__item">
+        <summary>How does repayment work?<span class="usc-faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <div class="usc-faq__answer">
+          <p>If your case is successfully settled, your attorney pays USClaims directly from the settlement proceeds.</p>
+        </div>
+      </details>
+
+      <details class="usc-faq__item">
+        <summary>What happens if I lose my case?<span class="usc-faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <div class="usc-faq__answer">
+          <p>You owe us nothing. USClaims takes on the risk: if your case does not result in a recovery, you do not repay your advance.</p>
+        </div>
+      </details>
+
+      <details class="usc-faq__item">
+        <summary>How much pre-settlement funding can I receive?<span class="usc-faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <div class="usc-faq__answer">
+          <p>Advances range from $500 to over $1,000,000, depending on your case, and you never owe more than twice the amount advanced.** <a href="#do-i-qualify">See what determines your amount</a>.</p>
+        </div>
+      </details>
+
+      <details class="usc-faq__item">
+        <summary>What types of lawsuits qualify?<span class="usc-faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <div class="usc-faq__answer">
+          <p>We fund more than 30 types of personal injury and related litigation. <a href="https://usclaims.com/pre-settlement-funding/">Browse all cases we fund</a>, or <a href="#do-i-qualify">check whether you qualify</a>.</p>
+        </div>
+      </details>
+
+      <details class="usc-faq__item">
+        <summary>Do you fund cases in every state?<span class="usc-faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <div class="usc-faq__answer">
+          <p>We fund in most states. We do not currently provide funding to residents of Arkansas, Kentucky, Maryland, Montana, Washington D.C. or West Virginia, and additional restrictions may apply. <a href="https://usclaims.com/states/">See where we fund</a> or call <a href="tel:+18778725246">(877) 872-5246</a>.</p>
+        </div>
+      </details>
+
+    </div>
+
+    <p class="usc-faq__note">*Funding subject to approval. We typically fund within 24 business-day hours after we receive a fully-executed contract. Additional restrictions may apply. USClaims does not currently provide funding to residents of Arkansas, Kentucky, Maryland, Montana, Washington D.C. or West Virginia. **2X cap may not be applicable for all types of cases and/or jurisdictions.</p>
+
+  </div>
+</section>
+
+<!-- FAQPage structured data. Keep these answers identical to the visible copy above. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is pre-settlement funding?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pre-settlement funding is a cash advance on your expected case proceeds. USClaims purchases a portion of the anticipated settlement or judgment, so you can cover rent, bills and everyday expenses while your attorney works toward the full value of your case."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need an attorney?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. You need an attorney representing you in your lawsuit. We work with your attorney to evaluate your case, which means your attorney’s consent is required to apply for funding."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is pre-settlement funding a loan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Your advance is not debt, and you only repay it if your case is successfully settled."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How quickly can I receive funding?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can request funding in about 3 minutes and get your approval in 24 hours. Once we receive your fully-executed contract, we typically advance your funds within 24 business-day hours. Funding is subject to approval and additional restrictions may apply."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does repayment work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If your case is successfully settled, your attorney pays USClaims directly from the settlement proceeds."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if I lose my case?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You owe us nothing. USClaims takes on the risk: if your case does not result in a recovery, you do not repay your advance."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much pre-settlement funding can I receive?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Advances range from $500 to over $1,000,000, depending on your case, and you never owe more than twice the amount advanced. The 2X cap may not be applicable for all types of cases and/or jurisdictions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What types of lawsuits qualify?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We fund more than 30 types of personal injury and related litigation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you fund cases in every state?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We fund in most states. We do not currently provide funding to residents of Arkansas, Kentucky, Maryland, Montana, Washington D.C. or West Virginia, and additional restrictions may apply."
+      }
+    }
+  ]
+}
+</script>
+
+</body>
+</html>

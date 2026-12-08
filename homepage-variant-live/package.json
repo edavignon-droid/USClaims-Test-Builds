@@ -1,0 +1,12 @@
+{
+  "name": "usclaims-homepage-variant",
+  "private": true,
+  "type": "module",
+  "description": "Static build of the USClaims homepage variant (bundle test sections, video testimonials, calculator control). No runtime dependencies.",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node --test calculator/*.test.mjs tests/*.test.mjs",
+    "check:compliance": "node tools/check-compliance.mjs",
+    "check:compliance:production": "node tools/check-compliance.mjs --production"
+  }
+}

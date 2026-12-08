@@ -3,6 +3,7 @@ name: Deploy builds to GitHub Pages
 # Publishes every build folder in this repo for review, with an index page at the root:
 #   <pages-url>/                        index
 #   <pages-url>/homepage-variant/       homepage variant (tests run first)
+#   <pages-url>/homepage-variant-live/  homepage variant with the live header, font weights and mobile layout
 #   <pages-url>/testimonials-carousel/  Mida testimonials variant preview
 #   <pages-url>/homepage-embed/         testimonials drop-in preview
 # One-time setup: Settings -> Pages -> Build and deployment -> Source: "GitHub Actions".
@@ -11,6 +12,7 @@ on:
     branches: ["main"]
     paths:
       - "homepage-variant/**"
+      - "homepage-variant-live/**"
       - "testimonials-carousel/**"
       - "homepage-embed/**"
       - ".github/workflows/deploy-pages.yml"
@@ -41,11 +43,15 @@ jobs:
         working-directory: homepage-variant
         run: node --test calculator/*.test.mjs tests/static.test.mjs
 
+      - name: Test homepage-variant-live
+        working-directory: homepage-variant-live
+        run: node --test calculator/*.test.mjs tests/static.test.mjs
+
       - name: Assemble site
         run: |
           mkdir -p _site
-          cp -r homepage-variant testimonials-carousel homepage-embed _site/
-          rm -rf _site/homepage-variant/{tests,tools,node_modules}
+          cp -r homepage-variant homepage-variant-live testimonials-carousel homepage-embed _site/
+          rm -rf _site/homepage-variant/{tests,tools,node_modules} _site/homepage-variant-live/{tests,tools,node_modules}
           cat > _site/index.html <<'HTML'
           <!DOCTYPE html>
           <html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
@@ -54,6 +60,7 @@ jobs:
           </head><body><h1>USClaims test builds</h1>
           <a href="homepage-variant/">Homepage variant (bundle test sections shown)</a>
           <a href="homepage-variant/?usc_bundle=control">Homepage variant, control (bundle test sections hidden)</a>
+          <a href="homepage-variant-live/">Homepage variant, live header, font weights and mobile layout</a>
           <a href="testimonials-carousel/">Testimonials carousel, Mida variant preview</a>
           <a href="homepage-embed/usc-testimonials-embed.html">Testimonials drop-in preview</a>
           </body></html>

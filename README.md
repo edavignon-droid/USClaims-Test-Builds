@@ -10,6 +10,7 @@ folder — no build step, no dependencies.
 | Build | What it is |
 | --- | --- |
 | [`homepage-variant/`](homepage-variant/) | Static build of the refreshed homepage variant: bundled test sections (comparison, Do I Qualify, FAQ) behind a control/bundle switch, video testimonials, calculator (control), US map. See its README and DISCOVERY notes. |
+| [`homepage-variant-live/`](homepage-variant-live/) | The homepage variant with the live usclaims.com header and navigation, Caslon heading weights and mobile layout (cases accordion, state dropdown). |
 | [`testimonials-carousel/`](testimonials-carousel/) | Redesign of the homepage "What Our Customers Are Saying…" video testimonials block — a modern card carousel with a click-to-play lightbox. Ships as a Mida.so custom-JS variant. |
 
 Each folder has its own README with rationale, a browser preview

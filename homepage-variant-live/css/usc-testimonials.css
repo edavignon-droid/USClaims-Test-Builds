@@ -1,0 +1,77 @@
+/* Client drop-in (usc-tv2), copied verbatim from docs/usclaims-homepage-handoff/assets/usc-testimonials-embed.html.
+   Refresh-palette overrides live in home.css (load home.css after this file). */
+:root{
+  --usc-tv2-navy:#182b57;
+  --usc-tv2-orange:#f77b00;
+  --usc-tv2-blue:#3f94ea;
+  --usc-tv2-muted:#6f7787;
+  --usc-tv2-line:#e7ebf2;
+}
+
+/* Section shell */
+.usc-tv2{font-family:"Open Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;box-sizing:border-box;width:100%;max-width:1240px;margin:0 auto;padding:16px 12px 24px;}
+.usc-tv2 *,.usc-tv2 *::before,.usc-tv2 *::after{box-sizing:border-box;}
+
+/* Heading (delete or override to match your page; see data-heading option) */
+.usc-tv2__head{margin:0 0 20px;text-align:center;color:var(--usc-tv2-navy);font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:34px;line-height:1.2;}
+@media (max-width:600px){.usc-tv2__head{font-size:26px;margin-bottom:14px;}}
+
+/* Carousel frame: arrows live in the side gutters, never over the cards */
+.usc-tv2__frame{position:relative;padding:6px 60px;}
+@media (max-width:900px){.usc-tv2__frame{padding:6px 44px;}}
+@media (max-width:600px){.usc-tv2__frame{padding:2px 0;}}
+
+/* Track */
+.usc-tv2__track{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:10px 4px 24px;margin:0 -4px;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.usc-tv2__track::-webkit-scrollbar{display:none;}
+
+/* Card */
+.usc-tv2__card{flex:0 0 calc((100% - 48px) / 3);scroll-snap-align:start;background:#fff;border:1px solid var(--usc-tv2-line);border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(24,43,87,.06);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;display:flex;flex-direction:column;}
+@media (max-width:900px){.usc-tv2__card{flex-basis:calc((100% - 24px) / 2);}}
+@media (max-width:600px){.usc-tv2__card{flex-basis:84%;}.usc-tv2__track{gap:16px;}}
+.usc-tv2__card:hover,.usc-tv2__card:focus-within{transform:translateY(-4px);box-shadow:0 14px 30px rgba(24,43,87,.14);border-color:#d6def0;}
+
+/* Thumbnail (16:9) + bottom-left play CTA (kept off the subject's face) */
+.usc-tv2__thumb{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;margin:0;cursor:pointer;background:#0c1732;overflow:hidden;}
+.usc-tv2__thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease;}
+.usc-tv2__card:hover .usc-tv2__thumb img{transform:scale(1.05);}
+.usc-tv2__thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,23,50,0) 40%,rgba(12,23,50,.7) 100%);pointer-events:none;}
+.usc-tv2__thumb:focus-visible{outline:3px solid var(--usc-tv2-blue);outline-offset:-3px;}
+.usc-tv2__cta{position:absolute;left:14px;bottom:14px;z-index:2;display:inline-flex;align-items:center;gap:11px;}
+.usc-tv2__cta-btn{flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:var(--usc-tv2-orange);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(12,23,50,.4);transition:transform .2s ease,background .2s ease;}
+.usc-tv2__cta-btn svg{width:18px;height:18px;margin-left:2px;fill:#fff;}
+.usc-tv2__cta-txt{color:#fff;font-size:14px;font-weight:700;letter-spacing:.01em;text-shadow:0 1px 3px rgba(0,0,0,.55);}
+.usc-tv2__thumb:hover .usc-tv2__cta-btn,.usc-tv2__thumb:focus-visible .usc-tv2__cta-btn{transform:scale(1.08);background:#ff8c1a;}
+
+/* Card body */
+.usc-tv2__body{padding:18px 20px 22px;text-align:left;}
+.usc-tv2__name{margin:0 0 4px;font-size:20px;line-height:1.25;font-weight:700;color:var(--usc-tv2-navy);}
+.usc-tv2__role{margin:0 0 12px;font-size:14px;font-weight:600;color:var(--usc-tv2-muted);}
+.usc-tv2__pill{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:#eef4fd;color:#1f5fa8;font-size:12.5px;font-weight:700;letter-spacing:.01em;}
+.usc-tv2__pill svg{width:14px;height:14px;fill:currentColor;}
+
+/* Arrows (side gutters). Scoped + !important on box geometry so a host theme's
+   global button{padding;border-radius;...} rules can't reshape them. */
+.usc-tv2 .usc-tv2__nav{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:46px!important;height:46px!important;min-width:0!important;min-height:0!important;max-width:none!important;padding:0!important;margin:0!important;border:1px solid var(--usc-tv2-line)!important;border-radius:50%!important;background:#fff!important;color:var(--usc-tv2-navy)!important;display:flex!important;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 16px rgba(24,43,87,.14);line-height:1!important;font-size:0!important;-webkit-appearance:none;appearance:none;transition:background .2s ease,color .2s ease,opacity .2s ease,transform .2s ease;}
+.usc-tv2 .usc-tv2__nav:hover{background:var(--usc-tv2-navy)!important;color:#fff!important;}
+.usc-tv2 .usc-tv2__nav svg{width:18px!important;height:18px!important;fill:currentColor;display:block;}
+.usc-tv2 .usc-tv2__nav--prev{left:6px;}
+.usc-tv2 .usc-tv2__nav--next{right:6px;}
+.usc-tv2 .usc-tv2__nav[disabled]{opacity:.35;cursor:default;pointer-events:none;}
+@media (max-width:600px){.usc-tv2 .usc-tv2__nav{display:none!important;}} /* mobile: swipe + dots */
+
+/* Dots */
+.usc-tv2__dots{display:flex;justify-content:center;align-items:center;gap:9px;margin-top:6px;}
+.usc-tv2 .usc-tv2__dot{width:9px!important;height:9px!important;min-width:0!important;min-height:0!important;max-width:none!important;padding:0!important;margin:0!important;border:0!important;border-radius:50%!important;background:#cdd6e6!important;cursor:pointer;-webkit-appearance:none;appearance:none;line-height:1!important;font-size:0!important;flex:0 0 auto;transition:background .2s ease,transform .2s ease;}
+.usc-tv2 .usc-tv2__dot[aria-current="true"]{background:var(--usc-tv2-orange)!important;transform:scale(1.25);}
+
+/* Lightbox */
+.usc-tv2__lb{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,15,33,.82);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s ease;}
+.usc-tv2__lb.is-open{opacity:1;visibility:visible;}
+.usc-tv2__lb-stage{position:relative;width:100%;max-width:960px;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5);transform:scale(.96);transition:transform .2s ease;}
+.usc-tv2__lb.is-open .usc-tv2__lb-stage{transform:scale(1);}
+.usc-tv2__lb-stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+.usc-tv2__lb .usc-tv2__lb-close{position:absolute;top:20px;right:20px;z-index:10;width:46px!important;height:46px!important;min-width:0!important;min-height:0!important;max-width:none!important;padding:0!important;margin:0!important;border:0!important;border-radius:50%!important;background:#fff!important;color:var(--usc-tv2-navy)!important;cursor:pointer;display:flex!important;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.35);line-height:1!important;font-size:0!important;-webkit-appearance:none;appearance:none;transition:background .2s ease,color .2s ease,transform .2s ease;}
+.usc-tv2__lb .usc-tv2__lb-close:hover{background:var(--usc-tv2-navy)!important;color:#fff!important;transform:scale(1.06);}
+.usc-tv2__lb .usc-tv2__lb-close svg{width:20px!important;height:20px!important;fill:currentColor;display:block;}
+@media (max-width:600px){.usc-tv2__lb .usc-tv2__lb-close{top:12px;right:12px;}}
