@@ -638,3 +638,6 @@ h1,h2,h3,h4,.usc-h2,.usc-hero h1,.usc-card h3,.usc-step h3,.usc-qualify__req h3,
 @media (min-width:1360px){
   .usc-hero__grid{grid-template-columns:minmax(0,680px) minmax(0,1fr)}
 }
+
+/* Hero spacing, desktop: less top padding, a bit more bottom so the overhanging badge clears the next section. */
+@media (min-width:768px){.usc-hero{padding-top:48px;padding-bottom:76px}}
