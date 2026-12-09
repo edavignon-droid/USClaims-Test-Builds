@@ -575,3 +575,40 @@ h1,h2,h3,h4,.usc-h2,.usc-hero h1,.usc-card h3,.usc-step h3,.usc-qualify__req h3,
   .usc-menu__link{font-size:16px}
   .usc-hbtn{padding:6px 14px}
 }
+
+/* ---------- Desktop nav dividers (live reference, 2026-12-09) ---------- */
+@media (min-width:768px){
+  .usc-menu__list{gap:0}
+  .usc-menu__item{min-height:56px;padding:0 22px}
+  .usc-menu__item+.usc-menu__item{border-left:1px solid #C9CED8}
+  .usc-menu__item--mega .usc-menu__sub{left:0}
+}
+@media (min-width:768px){.usc-header__bar{gap:16px}.usc-menu__item{padding:0 18px}}
+@media (min-width:768px) and (max-width:1439px){.usc-menu__item{padding:0 12px}.usc-logo img{height:56px}.usc-menu__link{font-size:16px}.usc-hbtn{padding:6px 14px;font-size:16px}}
+@media (min-width:768px) and (max-width:1279px){.usc-menu__item{padding:0 8px;min-height:48px}.usc-logo img{height:46px}.usc-menu__link{font-size:15px}.usc-menu__toggle{padding-left:3px}.usc-hbtn{padding:6px 10px;font-size:15px}.usc-hbtn small{font-size:11px}}
+
+/* ---------- Type scale (live reference, 2026-12-09).
+   Desktop: h1 50px, h2 40px, h3 30px. Mobile (live inspector): h1 32px, h2 30px, h3 ~24px, body ~16px. ---------- */
+.usc-hero h1{font-size:50px}
+.usc-h2{font-size:40px}
+.usc-card h3,.usc-step h3,.usc-qualify__req h3,.usc-band h3,.usc-help-box h3{font-size:30px;line-height:1.2}
+@media (max-width:1024px){
+  .usc-hero h1{font-size:42px}
+  .usc-h2{font-size:36px}
+  .usc-card h3,.usc-step h3,.usc-qualify__req h3,.usc-band h3,.usc-help-box h3{font-size:26px}
+}
+@media (max-width:767px){
+  .usc-hero h1{font-size:32px}
+  .usc-h2{font-size:30px;line-height:1.2}
+  .usc-card h3,.usc-step h3,.usc-qualify__req h3,.usc-band h3,.usc-help-box h3{font-size:24px}
+  .usc-lead,.usc-help__sub,.usc-how__sub,.usc-hero__body,.usc-card p,.usc-step p,.usc-qualify__req p,.usc-answer p,
+  .usc-band p,.usc-help-box p,.usc-case__panel p,.usc-states__copy p,.usc-accordion__body p,.usc-calc-head p{font-size:16px}
+}
+/* Fit: full 72px logo only where there is room; two-row header up to 1100px. */
+@media (min-width:1440px) and (max-width:1599px){.usc-logo img{height:64px}.usc-menu__item{padding:0 14px}}
+@media (min-width:768px) and (max-width:1100px){
+  .usc-header__bar{flex-wrap:wrap;row-gap:4px}
+  .usc-menu{order:3;flex-basis:100%;justify-content:flex-start}
+  .usc-menu__item:first-child{padding-left:0}
+  .usc-header__actions{margin-left:auto}
+}
