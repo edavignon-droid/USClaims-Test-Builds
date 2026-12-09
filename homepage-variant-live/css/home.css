@@ -612,3 +612,17 @@ h1,h2,h3,h4,.usc-h2,.usc-hero h1,.usc-card h3,.usc-step h3,.usc-qualify__req h3,
   .usc-menu__item:first-child{padding-left:0}
   .usc-header__actions{margin-left:auto}
 }
+
+/* ---------- Hero, desktop: smaller image column so the H1 fits on 3 lines at up to 50px (2026-12-09).
+   The hero spans the header width (1320px); copy takes ~69%. The H1 tracks the copy column so the dark
+   line ("100% Risk-Free Pre-Settlement Funding", ~16.3em) stays on one row: 50px when the column allows. ---------- */
+@media (min-width:768px){
+  .usc-hero .usc-wrap--wide{max-width:1320px}
+  .usc-hero__grid{grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:56px}
+  /* Same 3-line pattern as mobile: light and dark run inline, the box is ~13.4em wide so it breaks as
+     "The Smarter Lawsuit Loan / Alternative: 100% Risk-Free / Pre-Settlement Funding". */
+  .usc-hero h1{font-size:clamp(32px,calc(100cqi / 12.4),50px);max-width:13.4em;text-wrap:wrap}
+  .usc-h1-light,.usc-h1-dark{display:inline;text-wrap:wrap}
+  .usc-hero__media{max-width:400px}
+  .usc-hero__badge{width:180px;left:-34px;bottom:-30px}
+}
