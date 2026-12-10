@@ -790,3 +790,16 @@ h1,h2,h3,h4,.usc-h2,.usc-hero h1,.usc-card h3,.usc-step h3,.usc-qualify__req h3,
   .usc-menu__link{font-size:18px}
   .usc-hbtn--outline,.usc-hbtn--solid{font-size:20px}
 }
+
+/* ---------- Header weight tune to the Figma export (2026-12-10) ----------
+   Demi/Heavy rendered heavier than the export (macOS subpixel rendering, and the kit may fall back to the
+   next weight up). Grayscale smoothing like Figma, and one weight step lighter: nav 500, buttons 600. */
+.usc-header{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+@media (min-width:768px){
+  .usc-menu__link{font-weight:500}
+  .usc-hbtn--outline,.usc-hbtn--solid{font-weight:600}
+}
+@media (max-width:767px){
+  .usc-menu__link{font-weight:500}
+  .usc-hbtn--outline,.usc-hbtn--solid{font-weight:600}
+}
