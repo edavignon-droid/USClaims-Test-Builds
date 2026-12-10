@@ -673,3 +673,58 @@ h1,h2,h3,h4,.usc-h2,.usc-hero h1,.usc-card h3,.usc-step h3,.usc-qualify__req h3,
    MD Blue #4D789D hover/accent · DK Blue #182B57 backgrounds · Green #268712 / DK Green #195E0B CTA
    LT Grey #EDF2F7 background · DK Grey #6F6F6F header/footer copy · Black #333333 / White #FFFFFF body copy
    Map: available states DK Blue by default, MD Blue on hover/focus; unavailable states light grey. */
+
+/* ---------- Header, new design (Figma, 2026-12-10) ----------
+   1920 frame: 143px tall, 28px top/bottom and 240px side padding; logo 294 wide; logo, nav and buttons
+   spread with space-between. Nav: Futura PT Demi 18/24, DK Grey, 28px gaps, no dividers, no carets.
+   Buttons: 56px tall, 4px radius, 28px apart, Futura PT Demi uppercase; phone button outlined in DK Green
+   with a 20px phone icon, CTA solid Green. Figma CTA reads "Get Started"; kept "Request Funding" (project rule).
+   1360-1599 and below 1360 scale down; 768-1100 keeps the two-row layout. Mobile header unchanged. */
+.usc-hbtn__icon{display:none}
+@media (min-width:768px){
+  :root{--usc-header-h:143px}
+  .usc-header__bar{max-width:none;padding:28px clamp(32px,calc((100vw - 1440px) / 2),240px);gap:24px;justify-content:space-between}
+  .usc-logo img{width:294px;height:auto;max-width:none}
+  .usc-menu{flex:0 1 auto}
+  .usc-menu__list{gap:4px 28px}
+  .usc-menu__item,.usc-menu__item+.usc-menu__item{padding:0;min-height:0;border-left:0}
+  .usc-menu__link{font-family:var(--usc-font-body);font-weight:600;font-size:18px;line-height:24px;letter-spacing:0;color:var(--usc-muted);padding:10px 0}
+  .usc-menu__link:hover,.usc-menu__item:focus-within>.usc-menu__link{color:var(--usc-blue)}
+  .usc-menu__toggle{position:absolute;right:-16px;top:50%;transform:translateY(-50%);padding:4px;opacity:0;color:var(--usc-muted)}
+  .usc-menu__toggle:focus-visible{opacity:1}
+  .usc-menu__sub{left:-20px}
+  .usc-menu__item--mega .usc-menu__sub{left:0}
+  .usc-header__actions{gap:28px}
+  .usc-hbtn{flex-direction:row;gap:12px;min-height:56px;padding:0 24px;border-radius:4px;font-family:var(--usc-font-body);font-weight:600;font-size:20px;line-height:1;letter-spacing:0;text-transform:uppercase;white-space:nowrap}
+  .usc-hbtn--outline{border:1.5px solid var(--usc-green-hover);color:var(--usc-green-hover);background:#fff}
+  .usc-hbtn--outline:hover{background:var(--usc-green-hover);color:#fff}
+  .usc-hbtn--outline .usc-hbtn__icon{display:block;flex:none}
+  .usc-hbtn--solid{border:0;background:var(--usc-green);color:#fff}
+  .usc-hbtn--solid:hover{background:var(--usc-green-hover);color:#fff}
+}
+@media (min-width:1360px) and (max-width:1599px){
+  :root{--usc-header-h:128px}
+  .usc-header__bar{padding:24px 40px}
+  .usc-logo img{width:250px}
+  .usc-menu__list{gap:4px 22px}
+  .usc-menu__link{font-size:17px}
+  .usc-header__actions{gap:16px}
+  .usc-hbtn{min-height:52px;padding:0 20px;font-size:18px;gap:10px}
+  .usc-hbtn__icon{width:18px;height:18px}
+}
+@media (min-width:768px) and (max-width:1359px){
+  :root{--usc-header-h:112px}
+  .usc-header__bar{padding:20px 32px;gap:20px}
+  .usc-logo img{width:220px}
+  .usc-menu__list{gap:4px 20px}
+  .usc-menu__link{font-size:16px}
+  .usc-header__actions{gap:14px}
+  .usc-hbtn{min-height:48px;padding:0 16px;font-size:16px;gap:8px}
+  .usc-hbtn__icon{width:16px;height:16px}
+}
+@media (min-width:768px) and (max-width:1100px){
+  :root{--usc-header-h:150px}
+  .usc-header__bar{row-gap:8px;padding:16px 24px 8px}
+  .usc-menu{flex-basis:100%}
+  .usc-menu__list{gap:4px 28px}
+}
