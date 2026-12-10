@@ -745,3 +745,36 @@ h1,h2,h3,h4,.usc-h2,.usc-hero h1,.usc-card h3,.usc-step h3,.usc-qualify__req h3,
   .usc-menu{flex-basis:100%}
   .usc-menu__list{gap:4px 28px}
 }
+
+/* ---------- Mobile header, new design (2026-12-10) ----------
+   Same look as the desktop Figma header: row 1 logo + menu, row 2 the phone button (DK Green outline,
+   phone icon) and "Get Started" (solid Green) side by side; nav in Futura PT Demi, DK Grey.
+   Replaces the Text Us / call buttons on both pages; the menu drops its duplicate CTA and phone items. */
+@media (max-width:767px){
+  :root{--usc-header-h:124px}
+  .usc-menu__item--mobile{display:none}
+  .usc-header__bar{position:static;justify-content:space-between;flex-wrap:wrap;padding:10px 10px 12px 16px;column-gap:8px;row-gap:10px}
+  .usc-logo{flex:1 0 calc(100% - 52px);margin:0}
+  .usc-logo img{height:36px;width:auto;max-width:180px}
+  .usc-header__actions{display:contents}
+  .usc-burger{display:block;order:1;position:relative;top:auto;right:auto;margin:0;width:44px;height:44px}
+  .usc-hbtn--text,.usc-hbtn--call{display:none}
+  .usc-hbtn--outline,.usc-hbtn--solid{order:2;display:inline-flex;flex:1 1 0;min-width:0;flex-direction:row;gap:8px;min-height:48px;padding:0 8px;border-radius:4px;font-family:var(--usc-font-body);font-weight:600;font-size:15px;line-height:1;letter-spacing:0;text-transform:uppercase;white-space:nowrap}
+  .usc-hbtn--outline{margin-right:6px;border:1.5px solid var(--usc-green-hover);color:var(--usc-green-hover);background:#fff}
+  .usc-hbtn--outline:hover{background:var(--usc-green-hover);color:#fff}
+  .usc-hbtn--outline .usc-hbtn__icon{display:block;flex:none;width:16px;height:16px}
+  .usc-hbtn--solid{border:0;background:var(--usc-green);color:#fff}
+  .usc-hbtn--solid:hover{background:var(--usc-green-hover);color:#fff}
+  .usc-menu{order:3;margin:0 -10px 0 -16px}
+  .usc-menu__link{font-family:var(--usc-font-body);font-weight:600;font-size:18px;line-height:24px;color:var(--usc-muted)}
+  .usc-menu__sub a,.usc-menu__item--mega .usc-menu__sub a{font-family:var(--usc-font-body);font-weight:400;color:var(--usc-navy)}
+}
+@media (max-width:374px){
+  .usc-logo img{height:30px}
+  .usc-hbtn--outline,.usc-hbtn--solid{font-size:13px;padding:0 6px;gap:5px}
+  .usc-hbtn--outline .usc-hbtn__icon{width:14px;height:14px}
+}
+
+/* ---------- Footer background and hero CTA (2026-12-10) ---------- */
+.usc-footer{background:#0E172B}
+.usc-footer__legal{border-top-color:#26324D}
