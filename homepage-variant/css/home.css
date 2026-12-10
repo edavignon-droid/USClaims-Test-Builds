@@ -624,3 +624,17 @@ h1,h2,h3,h4,.usc-h2,.usc-hero h1,.usc-card h3,.usc-step h3,.usc-qualify__req h3,
 
 /* Hero spacing, desktop: less top padding, a bit more bottom so the overhanging badge clears the next section. */
 @media (min-width:768px){.usc-hero{padding-top:48px;padding-bottom:76px}}
+
+/* ---------- Account manager feedback (2026-12-10) ---------- */
+/* Calculator teaser: links to /calculator/ in place of the on-page calculator. */
+.usc-calc-teaser{background:var(--usc-light-calc)}
+.usc-calc-teaser__box{gap:18px;text-align:center}
+.usc-calc-teaser__box .usc-lead{max-width:640px}
+/* FAQ: full width, heading and intro above the questions.
+   TODO(verify): match the FAQ styling on the blog and case-type pages once we have a reference. */
+.usc-faq{background:#fff}
+.usc-faq__grid{grid-template-columns:1fr;gap:32px}
+.usc-faq__intro{text-align:center;align-items:center;gap:12px}
+.usc-faq__intro .usc-lead{max-width:720px}
+.usc-faq .usc-accordion{width:100%}
+@media (max-width:767px){.usc-calc-teaser__box .usc-btn{width:100%}}

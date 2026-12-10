@@ -12,17 +12,14 @@ const html = readFileSync(join(here, 'index.html'), 'utf8');
 const cfg = JSON.parse(readFileSync(join(here, 'calculator/rates.json'), 'utf8'));
 const text = (s) => s.replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 
-test('build outputs are up to date (map, JSON-LD, calc core, static defaults)', () => {
+test('build outputs are up to date (map, JSON-LD, calc core)', () => {
   execFileSync(process.execPath, [join(here, 'tools/build.mjs'), '--check'], { stdio: 'pipe' });
 });
 
-test('CF-03: static calculator numbers equal compute(defaults)', () => {
-  const r = compute(normalizeInputs({}, cfg).values, cfg);
-  const cells = [...html.matchAll(/data-k="(\w+)">([^<]*)</g)];
-  assert.ok(cells.length >= 10);
-  for (const [, k, v] of cells) assert.equal(v, formatUSD(r[k]), k);
-  assert.ok(html.includes('>$3,600<') && html.includes('>$56,400<'));
-  assert.ok(!html.includes('$3,200') && !html.includes('$63,800'));
+test('calculator teaser links to the calculator page (calculator removed from the homepage, AM feedback 2026-12-10)', () => {
+  assert.match(html, /<section id="calculator"[^>]*usc-calc-teaser/);
+  assert.ok(html.includes('href="https://usclaims.com/calculator/"'));
+  assert.ok(!html.includes('js/usc-calc.js') && !html.includes('data-calc-variant'));
 });
 
 test('CF-12: no duplicate ids', () => {
@@ -42,12 +39,13 @@ test('CTA copy: "Request Funding" only, never "Apply Now" or the old section lab
   assert.ok(!/apply now/i.test(text(html)));
   assert.ok(!/Get Started|Check My Eligibility/.test(text(html)));
   const ctas = [...html.matchAll(/class="usc-btn[^"]*"[^>]*>([^<]+)</g)].map((m) => m[1]);
-  ctas.filter((t) => t !== 'Select State').forEach((t) => assert.equal(t, 'Request Funding'));
+  // Non-funding navigation buttons: the states link and the calculator-page link.
+  ctas.filter((t) => !['Select State', 'Calculate Savings'].includes(t)).forEach((t) => assert.equal(t, 'Request Funding'));
 });
 
 test('compliance markers and footnotes are still present', () => {
-  const n = (html.match(/TODO\(compliance\)/g) || []).length;
-  assert.ok(n >= 5, `expected >=5 markers, found ${n}`);
+  // The calculator's markers (30% rule, competitor assumption, disclosure) moved off the page with the calculator.
+  assert.ok(html.includes('TODO(compliance): confirm award wording') && html.includes('TODO(compliance): competitor comparison wording'));
   assert.ok(html.includes('*Funding subject to approval') && html.includes('**2X cap may not be applicable'));
 });
 
