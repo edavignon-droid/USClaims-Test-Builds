@@ -789,3 +789,27 @@ h1,h2,h3,h4,.usc-h2,.usc-hero h1,.usc-card h3,.usc-step h3,.usc-qualify__req h3,
 
 /* ---------- States: "Select Your State" dropdown at every size; button and state list removed (2026-12-10) ---------- */
 @media (min-width:768px){.usc-states__select{display:block;width:100%;max-width:360px}}
+
+/* ---------- Mobile header, Figma dimensions (2026-12-10) ----------
+   One row: logo 180 wide, menu button; 12px top/bottom and 20px side padding, space-between.
+   The phone and Get Started buttons are not in the mobile header design; the menu's own
+   "Request Funding" and call links come back so both stay one tap away. */
+@media (max-width:767px){
+  :root{--usc-header-h:77px}
+  .usc-header__bar{flex-wrap:wrap;align-items:center;justify-content:space-between;padding:12px 20px;column-gap:12px;row-gap:0;min-height:77px}
+  .usc-logo{flex:0 0 auto;margin:0}
+  .usc-logo img{width:180px;height:auto;max-width:none}
+  .usc-hbtn--outline,.usc-hbtn--solid{display:none}
+  .usc-burger{order:1;width:40px;height:40px;margin-right:-8px;color:#000}
+  .usc-burger__bars{left:8px;width:24px;height:3px;top:19px;border-radius:2px}
+  .usc-burger__bars::before,.usc-burger__bars::after{width:24px;height:3px;border-radius:2px}
+  .usc-burger__bars::before{top:-8px}.usc-burger__bars::after{top:8px}
+  .usc-burger[aria-expanded="true"] .usc-burger__bars::before{transform:translateY(8px) rotate(45deg)}
+  .usc-burger[aria-expanded="true"] .usc-burger__bars::after{transform:translateY(-8px) rotate(-45deg)}
+  .usc-menu{margin:12px -20px -12px;padding:0 20px 16px}
+  .usc-menu__item--mobile{display:flex}
+}
+@media (max-width:359px){.usc-logo img{width:160px}}
+
+/* States dropdown: green border like the CTA buttons (2026-12-10). */
+.usc-states__select select{border:1.5px solid var(--usc-green)}
