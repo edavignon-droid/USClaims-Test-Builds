@@ -82,7 +82,7 @@
     });
   }
 
-  /* ---- Select Your State (mobile) ---- */
+  /* ---- Select Your State (all sizes; options come from the map links) ---- */
   var sel = document.querySelector('[data-usc-state-select]');
   if (sel) {
     var seen = {};

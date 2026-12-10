@@ -1,6 +1,6 @@
 // Builds the accessible US map markup from source/us-map-paths.svg.txt (copy of the handoff asset).
 // Funded states (data-link) become SVG <a> links (keyboard focusable); inactive states stay plain paths.
-// Output: SVG + state list, inlined into index.html between the build:map markers by build.mjs.
+// Output: SVG (the Select Your State dropdown is filled from its links), inlined into index.html between the build:map markers by build.mjs.
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -28,13 +28,8 @@ export function mapMarkup() {
   const shapes = states.map((s) => s.link && !s.inactive
     ? `<a href="${SITE}${s.link}" aria-label="${s.title}"><path id="usc-map-${s.id}" d="${s.d}"><title>${s.title}</title></path></a>`
     : `<path id="usc-map-${s.id}" class="inactive" d="${s.d}"><title>${s.title}</title></path>`).join('\n');
-  const list = funded.map((s) => `<li><a href="${SITE}${s.link}">${s.title}</a></li>`).join('');
   return { states, funded, notFunded, html:
 `<svg class="usc-map" viewBox="0 0 1000 589" role="group" aria-label="Map of states where USClaims provides pre-settlement funding. Select a state to learn more.">
 ${shapes}
-</svg>
-<details class="usc-map-list">
-<summary>List of states we fund</summary>
-<ul>${list}</ul>
-</details>` };
+</svg>` };
 }
