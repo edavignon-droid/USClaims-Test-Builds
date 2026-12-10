@@ -778,3 +778,15 @@ h1,h2,h3,h4,.usc-h2,.usc-hero h1,.usc-card h3,.usc-step h3,.usc-qualify__req h3,
 /* ---------- Footer background and hero CTA (2026-12-10) ---------- */
 .usc-footer{background:#0E172B}
 .usc-footer__legal{border-top-color:#26324D}
+
+/* ---------- Desktop header type (spec, 2026-12-10) ----------
+   Top nav (parent categories): Futura PT Demi (600) 18/24. CTA buttons: Futura PT Heavy (700) 20/28.
+   Full spec from 1360px up; the 768-1359 steps keep smaller sizes so the header fits. */
+@media (min-width:768px){
+  .usc-menu__link{font-weight:600;line-height:24px}
+  .usc-hbtn--outline,.usc-hbtn--solid{font-weight:700;line-height:28px}
+}
+@media (min-width:1360px){
+  .usc-menu__link{font-size:18px}
+  .usc-hbtn--outline,.usc-hbtn--solid{font-size:20px}
+}
