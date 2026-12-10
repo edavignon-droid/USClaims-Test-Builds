@@ -638,3 +638,33 @@ h1,h2,h3,h4,.usc-h2,.usc-hero h1,.usc-card h3,.usc-step h3,.usc-qualify__req h3,
 .usc-faq__intro .usc-lead{max-width:720px}
 .usc-faq .usc-accordion{width:100%}
 @media (max-width:767px){.usc-calc-teaser__box .usc-btn{width:100%}}
+
+/* ---------- Award banners (live homepage awards section, 2026-12-10) ---------- */
+.usc-awards{background:var(--usc-light-calc)}
+.usc-awards .usc-wrap{gap:48px}
+.usc-awards__head{gap:16px}
+.usc-awards .usc-h2{color:var(--usc-live-slate)}
+.usc-awards__sub{margin:0;font-size:20px;color:#333}
+.usc-awards__row{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:40px;align-items:center}
+.usc-awards__alfa{display:block;width:100%;height:auto;max-width:300px;justify-self:center}
+.usc-awards__carousel{position:relative;display:flex;align-items:center;gap:16px;min-width:0}
+.usc-awards__track{--usc-awards-n:5;list-style:none;margin:0;padding:4px 0;display:flex;flex:1;min-width:0;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain}
+.usc-awards__track::-webkit-scrollbar{display:none}
+.usc-awards__track:focus-visible{outline:3px solid var(--usc-blue);outline-offset:4px}
+.usc-awards__slide{flex:0 0 calc(100% / var(--usc-awards-n));scroll-snap-align:start;padding:0 10px;display:flex;justify-content:center}
+.usc-awards__slide img{display:block;width:100%;max-width:170px;height:auto}
+.usc-awards__nav{flex:none;width:36px;height:52px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:4px}
+.usc-awards__nav:hover{background:rgba(24,43,87,.06)}
+@media (max-width:1024px){
+  .usc-awards__track{--usc-awards-n:3}
+  .usc-awards__row{grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:24px}
+}
+@media (max-width:767px){
+  .usc-awards .usc-wrap{gap:28px}
+  .usc-awards__sub{font-size:16px}
+  .usc-awards__row{grid-template-columns:1fr;gap:20px}
+  .usc-awards__alfa{max-width:200px}
+  .usc-awards__carousel{gap:4px}
+  .usc-awards__nav{width:28px}
+  .usc-awards__slide{padding:0 6px}
+}
