@@ -37,7 +37,10 @@ test('every aria-describedby / aria-labelledby / href="#id" target exists', () =
 
 test('CTA copy: "Request Funding" only, never "Apply Now" or the old section labels', () => {
   assert.ok(!/apply now/i.test(text(html)));
-  assert.ok(!/Get Started|Check My Eligibility/.test(text(html)));
+  // Exception (Figma header design, approved 2026-12-10): the desktop header CTA reads "Get Started".
+  assert.equal((html.match(/>Get Started</g) || []).length, 1);
+  assert.match(html, /class="usc-hbtn usc-hbtn--solid"[^>]*>Get Started</);
+  assert.ok(!/Check My Eligibility/.test(text(html)));
   const ctas = [...html.matchAll(/class="usc-btn[^"]*"[^>]*>([^<]+)</g)].map((m) => m[1]);
   // Non-funding navigation buttons: the states link and the calculator-page link.
   ctas.filter((t) => !['Select State', 'Calculate Savings'].includes(t)).forEach((t) => assert.equal(t, 'Request Funding'));
