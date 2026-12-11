@@ -813,3 +813,27 @@ h1,h2,h3,h4,.usc-h2,.usc-hero h1,.usc-card h3,.usc-step h3,.usc-qualify__req h3,
 
 /* States dropdown: green border like the CTA buttons (2026-12-10). */
 .usc-states__select select{border:1.5px solid var(--usc-green)}
+
+/* ---------- FAQ in the blog FAQ style (2026-12-11) ----------
+   One left-aligned 760px column: Caslon bold questions, thin +/− icon (− when open), plain answers in the
+   body font, light dividers between items; no box, background or shading. */
+.usc-faq__grid{max-width:760px;margin:0 auto;gap:24px}
+.usc-faq__intro{text-align:left;align-items:flex-start}
+.usc-faq .usc-accordion{background:none;border:0;border-radius:0;overflow:visible}
+.usc-faq .usc-accordion details{border-bottom:1px solid #C9CED8}
+.usc-faq .usc-accordion details+details{border-top:0}
+.usc-faq .usc-accordion summary{min-height:0;padding:20px 0 18px;gap:24px;align-items:center;font-family:var(--usc-font-head);font-weight:700;font-size:20px;line-height:24px;color:var(--usc-navy)}
+.usc-faq .usc-plus{position:relative;width:20px;height:20px;margin-right:20px;border-radius:0;background:none;transform:none;transition:none}
+.usc-faq .usc-plus svg{display:none}
+.usc-faq .usc-plus::before,.usc-faq .usc-plus::after{content:"";position:absolute;left:1px;top:9px;width:18px;height:1.5px;background:var(--usc-navy)}
+.usc-faq .usc-plus::after{transform:rotate(90deg);transition:transform .2s}
+.usc-faq details[open]>summary .usc-plus{transform:none}
+.usc-faq details[open]>summary .usc-plus::after{transform:rotate(0deg)}
+.usc-faq .usc-accordion__body{padding:0 64px 20px 0;background:none}
+.usc-faq .usc-accordion__body p{font-family:var(--usc-font-body);font-weight:400;font-size:16px;line-height:24px;color:var(--usc-text)}
+@media (max-width:767px){
+  .usc-faq .usc-h2{text-align:left}
+  .usc-faq .usc-accordion summary{font-size:18px}
+  .usc-faq .usc-plus{margin-right:4px}
+  .usc-faq .usc-accordion__body{padding-right:0}
+}

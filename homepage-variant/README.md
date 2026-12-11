@@ -1,3 +1,5 @@
+> **2026-12-11:** video testimonials section removed; FAQ restyled to match the blog FAQ style (left-aligned column, Caslon bold questions, +/− icons, light dividers).
+
 # USClaims homepage variant: static build
 
 As of 2026-12-08 this page matches `../usclaims-homepage-live/` (live header and nav, Caslon 400 weights, live mobile layout); see that README. The only difference is the mobile header: here the Text Us button sits under the logo, as on live; the live-match build keeps it in the top row.
@@ -9,8 +11,6 @@ Open `index.html` in a browser. There are no dependencies and no server is neede
 ```
 index.html               page (section order per BUILD-SPEC section 2)
 css/home.css             refresh tokens, sections, responsive proposal, calculator (scoped .usc-calc)
-css/usc-testimonials.css client drop-in styles, verbatim (re-tokened in home.css)
-js/usc-testimonials.js   client drop-in script, verbatim
 js/usc-bundle-switch.js  bundle test switch (control | bundle)
 js/usc-calc-core.js      GENERATED from calculator/calc-core.mjs + rates.json
 js/usc-calc.js           calculator UI, control variant (CF-01..CF-12)

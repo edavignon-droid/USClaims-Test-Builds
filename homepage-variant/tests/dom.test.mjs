@@ -1,5 +1,5 @@
 // Browser tests (Playwright, preinstalled; no project dependency). Run: npm test
-// Covers the bundle switch, testimonials drop-in and map keyboard access. The calculator moved to /calculator/;
+// Covers the bundle switch and map keyboard access. The calculator moved to /calculator/;
 // its math tests stay in calculator/*.test.mjs.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -35,18 +35,6 @@ test('bundle switch: default shows the three sections, ?usc_bundle=control hides
     assert.equal(await page.locator('#calculator').isVisible(), true);
     await ctx.close();
   }
-});
-
-test('testimonials drop-in renders six cards and a lightbox opens/closes', { skip }, async () => {
-  const { page, ctx, errors } = await open();
-  assert.equal(await page.locator('#testimonials .usc-tv2__card').count(), 6);
-  assert.equal(await page.locator('#testimonials .usc-tv2__head').count(), 0); // page owns the h2
-  await page.locator('#testimonials .usc-tv2__thumb').first().click();
-  assert.equal(await page.locator('.usc-tv2__lb.is-open iframe').count(), 1);
-  await page.keyboard.press('Escape');
-  assert.equal(await page.locator('.usc-tv2__lb iframe').count(), 0);
-  assert.deepEqual(errors, []);
-  await ctx.close();
 });
 
 test('map: funded states are keyboard focusable links', { skip }, async () => {

@@ -56,7 +56,9 @@ test('compliance markers and footnotes are still present', () => {
 test('bundle sections keep their ids and test hooks', () => {
   for (const [id, key] of [['lawsuit-loan-vs-pre-settlement-funding', 'compare'], ['do-i-qualify', 'qualify'], ['faq', 'faq']])
     assert.match(html, new RegExp(`id="${id}"[^>]*data-usc-test-section="${key}"`));
-  assert.ok(html.includes('id="calculator"') && html.includes('id="testimonials"'));
+  assert.ok(html.includes('id="calculator"'));
+  // Video testimonials section removed (2026-12-11).
+  assert.ok(!html.includes('id="testimonials"') && !html.includes('usc-testimonials.js'));
 });
 
 test('FAQ: nine <details>, first open, JSON-LD questions match visible questions', () => {
