@@ -689,17 +689,18 @@
       <h2 id="cmp-title" class="usc-h2">Is Pre-Settlement Funding the Same as a Lawsuit Loan?</h2>
       <p class="usc-lead"><strong>No.</strong> People often search for “lawsuit loans,” but pre-settlement funding works differently. USClaims purchases a portion of your anticipated settlement. Your advance is <strong>not debt</strong>, and repayment depends entirely on the successful resolution of your case.</p>
     </div>
+    <!-- Real table semantics are kept with explicit ARIA roles: on mobile the rows are re-laid out with CSS grid. -->
     <div class="usc-vs__scroll" role="region" aria-labelledby="cmp-title" tabindex="0">
-      <table class="usc-vs__table">
+      <table class="usc-vs__table" role="table">
         <caption class="sr-only">Typical lawsuit loan compared with USClaims pre-settlement funding</caption>
         <colgroup><col class="c1"><col class="c2"><col class="c3"></colgroup>
-        <thead><tr><td></td><th scope="col">Typical lawsuit loan</th><th scope="col" class="usc-vs__ours">USClaims pre-settlement funding</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">If you lose your case</th><td>You may still owe the money</td><td class="usc-vs__ours">You owe $0</td></tr>
-          <tr><th scope="row">How it’s repaid</th><td>Regardless of how your case ends</td><td class="usc-vs__ours">Only from your settlement, if your case succeeds</td></tr>
-          <tr><th scope="row">What it is</th><td>Debt you take on</td><td class="usc-vs__ours">Not debt. We purchase a portion of your anticipated proceeds</td></tr>
-          <tr><th scope="row">Your credit</th><td>Often part of the decision</td><td class="usc-vs__ours">Not a factor. No credit check</td></tr>
-          <tr><th scope="row">Cost over time</th><td>Interest can build the longer your case lasts</td><td class="usc-vs__ours">Non-compounded rates, 2X cap**</td></tr>
+        <thead role="rowgroup"><tr role="row"><td role="cell" class="usc-vs__corner"></td><th role="columnheader" scope="col">Typical lawsuit loan</th><th role="columnheader" scope="col" class="usc-vs__ours">USClaims pre-settlement funding</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><th role="rowheader" scope="row">If you lose your case</th><td role="cell" class="usc-vs__theirs">You may still owe the money</td><td role="cell" class="usc-vs__ours">You owe $0</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">How it’s repaid</th><td role="cell" class="usc-vs__theirs">Regardless of how your case ends</td><td role="cell" class="usc-vs__ours">Only from your settlement, if your case succeeds</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">What it is</th><td role="cell" class="usc-vs__theirs">Debt you take on</td><td role="cell" class="usc-vs__ours">Not debt. We purchase a portion of your anticipated proceeds</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">Your credit</th><td role="cell" class="usc-vs__theirs">Often part of the decision</td><td role="cell" class="usc-vs__ours">Not a factor. No credit check</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">Cost over time</th><td role="cell" class="usc-vs__theirs">Interest can build the longer your case lasts</td><td role="cell" class="usc-vs__ours">Non-compounded rates, 2X cap**</td></tr>
         </tbody>
       </table>
     </div>
