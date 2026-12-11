@@ -37,9 +37,10 @@ test('every aria-describedby / aria-labelledby / href="#id" target exists', () =
 
 test('CTA copy: "Request Funding" only, never "Apply Now" or the old section labels', () => {
   assert.ok(!/apply now/i.test(text(html)));
-  // Exception (Figma header design, approved 2026-12-10): the desktop header CTA reads "Get Started".
-  assert.equal((html.match(/>Get Started</g) || []).length, 1);
+  // Exception (Figma header design, approved 2026-12-10/11): the header CTA and the mobile menu's funding link read "Get Started".
+  assert.equal((html.match(/>Get Started</g) || []).length, 2);
   assert.match(html, /class="usc-hbtn usc-hbtn--solid"[^>]*>Get Started</);
+  assert.match(html, /usc-menu__item--mobile"><a class="usc-menu__link" href="https:\/\/usclaims.com\/how-to-apply\/">Get Started</);
   assert.ok(!/Check My Eligibility/.test(text(html)));
   const ctas = [...html.matchAll(/class="usc-btn[^"]*"[^>]*>([^<]+)</g)].map((m) => m[1]);
   // Non-funding navigation buttons: the states link and the calculator-page link.
